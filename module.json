@@ -43,9 +43,48 @@
       }
     ]
   },
+  "packs": [
+    {
+      "name": "outrider-armed-effects",
+      "label": "Armed & Dangerous - Effects",
+      "path": "packs/outrider-armed-effects",
+      "type": "Item",
+      "system": "pf2e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "outrider-armed-effects-sf2e",
+      "label": "Armed & Dangerous - Effects",
+      "path": "packs/outrider-armed-effects-sf2e",
+      "type": "Item",
+      "system": "sf2e",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    },
+    {
+      "name": "outrider-armed-macros",
+      "label": "Armed & Dangerous - Macros",
+      "path": "packs/outrider-armed-macros",
+      "type": "Macro",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      },
+      "flags": {}
+    }
+  ],
   "license": "GPL-3.0-or-later",
   "url": "https://github.com/0utrider/outrider-armed",
   "manifest": "https://github.com/0utrider/outrider-armed/releases/latest/download/module.json",
   "download": "https://github.com/0utrider/outrider-armed/releases/latest/download/outrider-armed.zip",
-  "flags": {}
+  "flags": {
+    "canUpload": true
+  }
 }
