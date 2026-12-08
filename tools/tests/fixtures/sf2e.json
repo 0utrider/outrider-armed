@@ -1,0 +1,342 @@
+{
+ "system": "sf2e",
+ "version": "1.7.1",
+ "actors": [
+  {
+   "pack": "iconics",
+   "name": "Navasi (Level 1)",
+   "type": "character",
+   "system": {
+    "traits": {
+     "value": []
+    }
+   },
+   "items": [
+    {
+     "_id": "FHxm6dbjWDZ4Cbd3",
+     "name": "Semi-Auto Pistol",
+     "type": "weapon",
+     "system": {
+      "slug": "semi-auto-pistol",
+      "traits": {
+       "value": [
+        "analog"
+       ]
+      },
+      "baseItem": "semi-auto-pistol",
+      "category": "simple",
+      "group": "projectile",
+      "range": 60,
+      "usage": {
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    },
+    {
+     "_id": "Fzs9L3UDgfob2r7r",
+     "name": "Knife",
+     "type": "weapon",
+     "system": {
+      "slug": "knife",
+      "traits": {
+       "value": [
+        "agile",
+        "analog",
+        "finesse",
+        "thrown-10",
+        "versatile-s"
+       ]
+      },
+      "baseItem": "knife",
+      "category": "simple",
+      "group": "knife",
+      "range": null,
+      "usage": {
+       "canBeAmmo": false,
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "pack": "iconics",
+   "name": "Zemir (Level 1)",
+   "type": "character",
+   "system": {
+    "traits": {
+     "value": []
+    }
+   },
+   "items": [
+    {
+     "_id": "JYp6vdgGW1ECHfdB",
+     "name": "Battleglove",
+     "type": "weapon",
+     "system": {
+      "slug": "battleglove",
+      "traits": {
+       "value": [
+        "agile",
+        "analog",
+        "free-hand"
+       ]
+      },
+      "baseItem": "battleglove",
+      "category": "simple",
+      "group": "brawling",
+      "range": null,
+      "usage": {
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    },
+    {
+     "_id": "wHGR1JmkEY5kIyOa",
+     "name": "Semi-Auto Pistol",
+     "type": "weapon",
+     "system": {
+      "slug": "semi-auto-pistol",
+      "traits": {
+       "value": [
+        "analog"
+       ]
+      },
+      "baseItem": "semi-auto-pistol",
+      "category": "simple",
+      "group": "projectile",
+      "range": 60,
+      "usage": {
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "pack": "alien-core-bestiary",
+   "name": "Robotic Advanced War Machine",
+   "type": "npc",
+   "system": {
+    "traits": {
+     "value": [
+      "construct",
+      "tech"
+     ]
+    }
+   },
+   "items": [
+    {
+     "_id": "7HfSiB72MTwHZVRr",
+     "name": "Hammerfist",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": []
+      },
+      "range": null
+     }
+    },
+    {
+     "_id": "PgMK53I7qWbUJ7yD",
+     "name": "Flak Thrower",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "automatic"
+       ]
+      },
+      "range": {
+       "increment": 40,
+       "max": null
+      }
+     }
+    },
+    {
+     "_id": "X3AnJPAZVttZuwUv",
+     "name": "Flak Thrower",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": []
+      },
+      "range": null
+     }
+    }
+   ]
+  },
+  {
+   "pack": "alien-core-bestiary",
+   "name": "Akashic Dragon (Young, Spellcaster)",
+   "type": "npc",
+   "system": {
+    "traits": {
+     "value": [
+      "cosmic",
+      "dragon",
+      "occult"
+     ]
+    }
+   },
+   "items": [
+    {
+     "_id": "6k0ah8gSK7dvtAO4",
+     "name": "Tail",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "magical",
+        "reach-15"
+       ]
+      },
+      "range": null
+     }
+    },
+    {
+     "_id": "EXbZHLZtBKS2EZDF",
+     "name": "Jaws",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "magical",
+        "reach-10"
+       ]
+      },
+      "range": null
+     }
+    },
+    {
+     "_id": "N6pwiyRgWR5mzhNT",
+     "name": "Claw",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "agile",
+        "magical"
+       ]
+      },
+      "range": null
+     }
+    },
+    {
+     "_id": "sf2GBHvkKvkvOjkh",
+     "name": "Laser Beam",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "fire",
+        "magical"
+       ]
+      },
+      "range": {
+       "increment": null,
+       "max": 90
+      }
+     }
+    }
+   ]
+  },
+  {
+   "pack": "alien-core-bestiary",
+   "name": "Hellknight Signifer",
+   "type": "npc",
+   "system": {
+    "traits": {
+     "value": [
+      "humanoid",
+      "ysoki"
+     ]
+    }
+   },
+   "items": [
+    {
+     "_id": "7qNooxEkRCWpGIuq",
+     "name": "Laser Pistol",
+     "type": "weapon",
+     "system": {
+      "slug": "laser-pistol",
+      "traits": {
+       "value": [
+        "tech"
+       ]
+      },
+      "baseItem": "laser-pistol",
+      "category": "simple",
+      "group": "laser",
+      "range": 40,
+      "usage": {
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    },
+    {
+     "_id": "SNZP0IXAdGCH7Iq9",
+     "name": "Jaws",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "agile",
+        "finesse"
+       ]
+      },
+      "range": null
+     }
+    },
+    {
+     "_id": "t4G3kiOq90s4LI8F",
+     "name": "Laser Pistol",
+     "type": "melee",
+     "system": {
+      "slug": "laser-pistol",
+      "traits": {
+       "value": [
+        "expend-2",
+        "reload-1",
+        "tech",
+        "tracking-1"
+       ]
+      },
+      "range": {
+       "increment": 40,
+       "max": null
+      }
+     }
+    }
+   ]
+  }
+ ]
+}
