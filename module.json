@@ -1,0 +1,51 @@
+{
+  "id": "outrider-armed",
+  "title": "Outrider's Armed & Dangerous",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "description": "<p>Token icons that show at a glance whether a creature is armed, has natural attacks such as claws or jaws, or is fighting unarmed. Detected automatically, with a GM override per actor. Part of <a href=\"https://0utrider.github.io/outpost/\">Outrider's Outpost</a>.</p>",
+  "authors": [
+    {
+      "name": "David Outrider",
+      "email": "22252696+0utrider@users.noreply.github.com",
+      "url": "https://github.com/0utrider",
+      "discord": "0utrider",
+      "flags": {}
+    }
+  ],
+  "esmodules": [
+    "scripts/main.js"
+  ],
+  "styles": [
+    "styles/main.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "relationships": {
+    "systems": [
+      {
+        "id": "pf2e",
+        "type": "system",
+        "compatibility": {}
+      },
+      {
+        "id": "sf2e",
+        "type": "system",
+        "compatibility": {}
+      }
+    ]
+  },
+  "license": "GPL-3.0-or-later",
+  "url": "https://github.com/0utrider/outrider-armed",
+  "manifest": "https://github.com/0utrider/outrider-armed/releases/latest/download/module.json",
+  "download": "https://github.com/0utrider/outrider-armed/releases/latest/download/outrider-armed.zip",
+  "flags": {}
+}

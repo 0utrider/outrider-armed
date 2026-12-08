@@ -1,0 +1,19 @@
+{
+  "ARMED": {
+    "Settings": {
+      "playerOverride": {
+        "Name": "Players can override",
+        "Hint": "Let players set the Armed, Natural and Unarmed icons on the characters they own. The GM can always override."
+      },
+      "showIcons": {
+        "Name": "Show icons",
+        "Hint": "Show the Armed, Natural and Unarmed icons on tokens on your screen."
+      }
+    },
+    "State": {
+      "armed": "Armed",
+      "natural": "Natural",
+      "unarmed": "Unarmed"
+    }
+  }
+}
