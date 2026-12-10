@@ -52,7 +52,11 @@
       "Save": "Save",
       "Saved": "Armed & Dangerous settings saved.",
       "Outpost": "Outrider's Outpost",
-      "OutpostHint": "Open Outrider's Outpost in a new tab"
+      "OutpostHint": "Open Outrider's Outpost in a new tab",
+      "hoverIcons": {
+        "Name": "Show hidden icons on hover",
+        "Hint": "While the pointer is over a token, show the icons that are otherwise only in the effects panel, as in combat. Players can check creatures they cannot select."
+      }
     },
     "Effect": {
       "melee-ready": "Readied: melee",

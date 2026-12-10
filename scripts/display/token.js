@@ -12,7 +12,7 @@ const isIconEffect = (item) =>
 
 export function patchToken() {
   const proto = CONFIG.Token.objectClass.prototype;
-  const { _drawEffect, _refreshEffects, showFloatyText } = proto;
+  const { _drawEffect, _drawEffects, _refreshEffects, showFloatyText } = proto;
 
   proto._drawEffect = async function (src, tint) {
     const mine = ours(src);
@@ -20,6 +20,26 @@ export function patchToken() {
     const icon = await _drawEffect.call(this, src, tint);
     if (icon && mine) icon.omArmed = true;
     return icon;
+  };
+
+  // Panel-only icons (every state, in combat) show on a token while the pointer is over it. This is
+  // how a player checks a creature they can't select.
+  proto._drawEffects = async function (...args) {
+    const draw = (this.omDraw = (this.omDraw ?? 0) + 1);
+    await _drawEffects.apply(this, args);
+    if (draw !== this.omDraw || !this.hover || !game.settings.get(DATA_ID, "hoverIcons")) return;
+    const hidden = (this.actor?.itemTypes.effect ?? []).filter(
+      (e) => e.flags[DATA_ID]?.icon && !e.system.tokenIcon?.show,
+    );
+    for (const [i, effect] of hidden.entries()) {
+      const icon = await this._drawEffect(effect.img, null);
+      // The pointer may have left while the image loaded, and the token been drawn again.
+      if (draw !== this.omDraw) return icon?.destroy();
+      if (icon) icon.zIndex = 100 + i;
+    }
+    if (!hidden.length) return;
+    this.effects.sortChildren();
+    this.renderFlags.set({ refreshEffects: true });
   };
 
   // Foundry draws a square behind every effect icon. Redraw it without ours, which are round.
@@ -42,6 +62,11 @@ export function patchToken() {
       return showFloatyText.call(this, change, ...rest);
     };
   }
+}
+
+export function onHover(token) {
+  const hasHidden = token.actor?.itemTypes.effect.some((e) => e.flags[DATA_ID]?.icon && !e.system.tokenIcon?.show);
+  if (hasHidden) token.renderFlags.set({ redrawEffects: true });
 }
 
 export function redrawTokens() {

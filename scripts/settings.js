@@ -9,6 +9,7 @@ const L = (key) => `${I18N_ROOT}.Settings.${key}`;
 /** Settings, keyed by name. None is listed by Foundry itself: the settings window shows them all. */
 const SETTINGS = {
   playerOverride: { scope: "world", type: Boolean, default: false },
+  hoverIcons: { scope: "world", type: Boolean, default: true, onChange: () => redrawTokens() },
   showIcons: { scope: "client", type: Boolean, default: true, onChange: () => redrawTokens() },
   display: { scope: "world", type: Object, default: DEFAULT_MATRIX, onChange: () => scheduleAll() },
 };
