@@ -52,6 +52,9 @@ const IMPROVISED = matcher(
 
 const WEAPON = matcher(WEAPON_WORDS);
 
+/** A shield used to hit: nothing shows until it does. */
+const SHIELD_ATTACK = /^shield$|\bshield (boss|bash|spikes?)\b/;
+
 /** Strip parentheticals, rune prefixes and case: "+1 Striking Longsword (Agile)" -> "longsword". */
 export function normalizeName(name) {
   return String(name ?? "")
@@ -66,12 +69,13 @@ export function normalizeName(name) {
 /**
  * Classify an attack name.
  * @param {string} name
- * @returns {"touch"|"basic"|"natural"|"weapon"|"tech"|"improvised"|"innate"|null} null when nothing matches.
+ * @returns {"touch"|"shield"|"basic"|"natural"|"weapon"|"tech"|"improvised"|"innate"|null} null when nothing matches.
  */
 export function classifyName(name) {
   const n = normalizeName(name);
   if (!n) return null;
   if (ILLUSORY_WEAPON.test(n) || TOUCH.test(n)) return "touch";
+  if (SHIELD_ATTACK.test(n)) return "shield";
   if (BASIC.test(n)) return "basic";
   if (BODY_BLADE.test(n)) return "natural";
   const weapon = WEAPON.test(n);

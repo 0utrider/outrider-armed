@@ -24,10 +24,11 @@ test("held items: not weapons or shields, and only in hand", () => {
 
 test("compose: item beside unarmed, reveal readies and replaces unarmed", () => {
   const unarmed = [{ kind: "unarmed", state: null }];
-  assert.equal(keys(composeIcons(unarmed, { item: true })), "unarmed item");
+  const held = [...unarmed, { kind: "item", state: null, slot: "offhand" }];
+  assert.equal(keys(composeIcons(held)), "unarmed item");
   assert.equal(keys(composeIcons(unarmed, { revealed: ["melee"] })), "melee-ready");
   assert.equal(keys(composeIcons([{ kind: "melee", state: "armed" }], { revealed: ["melee"] })), "melee-ready");
-  assert.equal(keys(composeIcons([{ kind: "dual", state: "ready" }], { revealed: ["melee"] })), "melee-ready dual-ready");
+  assert.equal(keys(composeIcons([{ kind: "melee", state: "ready", slot: "primary" }, { kind: "dual", state: "ready", slot: "offhand" }], { revealed: ["melee"] })), "melee-ready dual-ready");
 });
 
 test("matrix: defaults fill gaps, rows follow state", () => {
@@ -48,11 +49,11 @@ test("reveal: stowed weapon gives its kind, humanoid fist the brawler, jaws noth
   assert.deepEqual(revealKinds(pf2e, beast, { _id: "a", name: "fist", type: "melee", system: {} }), []);
 });
 
-const detected = () => [{ kind: "melee", state: "ready" }, { kind: "ranged", state: "armed" }];
+const detected = () => [{ kind: "melee", state: "ready", slot: "primary" }, { kind: "ranged", state: "armed" }];
 const set = (overrides, extra = {}) => keys(composeIcons(detected(), { overrides, ...extra }));
 
 test("slots: first Readied weapon is primary, item or crossed swords the offhand", () => {
-  const icons = composeIcons(detected(), { item: true });
+  const icons = composeIcons([...detected(), { kind: "item", state: null, slot: "offhand" }]);
   assert.equal(slotsOf(icons).primary.kind, "melee");
   assert.equal(slotsOf(icons).offhand.kind, "item");
 });
@@ -63,12 +64,18 @@ test("overrides: unset slots stay automatic", () => {
   assert.equal(set({ primary: "melee:armed" }), "melee-armed ranged-armed");
   assert.equal(set({ offhand: "melee:ready" }), "melee-ready ranged-armed dual-ready");
   assert.equal(set({ offhand: "item" }), "melee-ready ranged-armed item");
-  assert.equal(set({ offhand: "none" }, { item: true }), "melee-ready ranged-armed");
+  assert.equal(keys(composeIcons([...detected(), { kind: "item", state: null, slot: "offhand" }], { overrides: { offhand: "none" } })), "melee-ready ranged-armed");
   assert.equal(set({ natural: "on" }), "melee-ready ranged-armed natural");
 });
 
 test("overrides: nothing left is unarmed, and an attack still reveals", () => {
-  const sword = [{ kind: "melee", state: "ready" }];
+  const sword = [{ kind: "melee", state: "ready", slot: "primary" }];
   assert.equal(keys(composeIcons(sword, { overrides: { primary: "none" } })), "unarmed");
   assert.equal(keys(composeIcons(sword, { overrides: { primary: "melee:armed" }, revealed: ["melee"] })), "melee-ready");
+});
+
+test("reveal: a shield attack gives melee, and a revealed weapon takes a free hand", () => {
+  assert.deepEqual(revealKinds(pf2e, humanoid, weapon("Shield Boss", { baseItem: "shield-boss", group: "shield" })), ["melee"]);
+  const icons = composeIcons([{ kind: "ranged", state: "armed" }], { revealed: ["ranged"] });
+  assert.equal(slotsOf(icons).primary.kind, "ranged");
 });

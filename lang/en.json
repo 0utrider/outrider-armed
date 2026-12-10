@@ -56,6 +56,14 @@
       "hoverIcons": {
         "Name": "Show hidden icons on hover",
         "Hint": "While the pointer is over a token, show the icons that are otherwise only in the effects panel, as in combat. Players can check creatures they cannot select."
+      },
+      "countFists": {
+        "Name": "Fists count as natural weapons",
+        "Hint": "Show the orange icon for a plain fist. Every character has one."
+      },
+      "hideConcealable": {
+        "Name": "Hide concealable weapons",
+        "Hint": "A creature whose only weapons are concealable shows no weapon icon until one is used or you reveal it."
       }
     },
     "Effect": {

@@ -73,9 +73,9 @@ test("both systems share the adapter, unknown systems get none", () => {
 
 test("two melee weapons in hand show dual", () => {
   const a = actor("pf2e", "Valeros (Level 1)");
-  for (const i of a.items) if (i.type === "weapon") i.system.equipped = { carryType: "held", handsHeld: 1 };
+  for (const i of a.items) if (i.name === "Longsword") i.system.equipped = { carryType: "held", handsHeld: 1 };
   a.items.push({ ...structuredClone(a.items.find((i) => i.name === "Longsword")), _id: "second", name: "Shortsword" });
-  assert.equal(summary(detect(a)), "dual:ready ranged:ready");
+  assert.equal(summary(detect(a)), "melee:ready dual:ready ranged:armed");
 });
 
 test("polearm or staff is Readied only in two hands", () => {
@@ -161,4 +161,59 @@ test("names: classification", () => {
   };
   for (const [name, expected] of Object.entries(cases)) assert.equal(classifyName(name), expected, name);
   assert.equal(normalizeName("+1 Striking Longsword (Agile)"), "longsword");
+});
+
+/** A character holding exactly these weapons. */
+const armedWith = (...weapons) => ({
+  type: "character",
+  system: { traits: { value: [] } },
+  items: weapons.map(([name, group, hands, extra = {}], n) => ({
+    _id: `w${n}`,
+    name,
+    type: extra.type ?? "weapon",
+    system: {
+      group,
+      category: "martial",
+      equipped: { carryType: hands ? "held" : "worn", handsHeld: hands },
+      damage: { die: extra.die ?? "d6" },
+      usage: { value: extra.usage ?? "held-in-one-hand" },
+      range: extra.range ?? null,
+      traits: { value: [] },
+      baseItem: extra.baseItem ?? null,
+    },
+  })),
+});
+const slots = (result) => result.icons.map((i) => `${i.slot ?? "-"}=${i.kind}:${i.state ?? ""}`).join(" ");
+
+test("slots: second weapon of a kind is crossed swords, of another kind its own icon", () => {
+  const sword = ["Longsword", "sword", 1, { die: "d8" }];
+  assert.equal(slots(detect(armedWith(sword, ["Dagger", "knife", 1]))), "primary=melee:ready offhand=dual:ready");
+  assert.equal(slots(detect(armedWith(["Pistol", "firearm", 1, { range: 60 }], sword))), "primary=melee:ready offhand=ranged:ready");
+  const torch = ["Torch", null, 1, { type: "equipment" }];
+  assert.equal(slots(detect(armedWith(sword, torch))), "primary=melee:ready offhand=item:");
+  assert.equal(slots(detect(armedWith(sword, ["Shortbow", "bow", 0, { range: 60 }]))), "primary=melee:ready -=ranged:armed");
+});
+
+test("grip: two-handed melee needs both hands, ranged does not", () => {
+  const two = "held-in-two-hands";
+  assert.equal(summary(detect(armedWith(["Greatsword", "sword", 1, { usage: two }]))), "melee:armed");
+  assert.equal(summary(detect(armedWith(["Greatsword", "sword", 2, { usage: two }]))), "melee:ready");
+  for (const group of ["bow", "firearm", "sniper"]) {
+    assert.equal(summary(detect(armedWith(["Gun", group, 1, { usage: two, range: 100 }]))), "ranged:ready", group);
+  }
+});
+
+test("shield attachments show nothing, countFists makes fists natural", () => {
+  const boss = armedWith(["Shield Boss", "shield", 1, { baseItem: "shield-boss" }]);
+  assert.equal(summary(detect(boss)), "unarmed");
+  assert.equal(classifyName("Shield Bash"), "shield");
+  assert.equal(summary(detect(armedWith(), { countFists: true })), "natural");
+  assert.equal(summary(detect(actor("pf2e", "Martial Student"), { countFists: true })), "natural");
+});
+
+test("names: creature parts are natural even when a weapon name contains the word", () => {
+  for (const name of ["Black Claw", "Long Tongue", "Cold Bite", "Holy Hoof", "Three Tails", "Tree Branch", "Mass of Tentacles", "Spider Fangs"]) {
+    assert.equal(classifyName(name), "natural", name);
+  }
+  assert.equal(classifyName("Bone Shortsword"), "weapon");
 });

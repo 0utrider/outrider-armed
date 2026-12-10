@@ -4,7 +4,6 @@
  */
 import { DATA_ID, I18N_ROOT, PACKAGE_ID } from "../constants.js";
 import { adapterFor } from "../detection/index.js";
-import { heldItems } from "../detection/held.js";
 import { composeIcons, fullMatrix, iconKey, revealKinds, rowOf } from "./compose.js";
 
 const ACTOR_TYPES = new Set(["character", "npc", "hazard", "familiar"]);
@@ -53,10 +52,13 @@ const inCombat = (actor) =>
 /** What an actor shows right now, and what that was worked out from. */
 export function evaluate(actor) {
   const data = actor.toObject();
-  const detection = adapterFor(game.system.id).detect(data);
+  const detection = adapterFor(game.system.id).detect(data, {
+    countFists: game.settings.get(DATA_ID, "countFists"),
+    hideConcealable: game.settings.get(DATA_ID, "hideConcealable"),
+  });
   const flags = data.flags?.[DATA_ID] ?? {};
   const state = { readiness: flags.readiness ?? "auto", overrides: flags.slots ?? {}, revealed: flags.revealed ?? [] };
-  let icons = composeIcons(detection.icons, { item: heldItems(data).length > 0, ...state });
+  let icons = composeIcons(detection.icons, state);
   // A hazard without attacks is not an unarmed creature.
   if (actor.type === "hazard") icons = icons.filter((i) => i.kind !== "unarmed");
   return { data, detection, icons, ...state };

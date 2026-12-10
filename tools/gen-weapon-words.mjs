@@ -26,13 +26,13 @@ chain bomb tiger rock stone shard throwing light heavy great greater lesser majo
 tentacle thorn shock beam spit acid mouth needle lash jet mote ball bolt orb water crash storm fire flame wind sting
 scourge snap screech ribbon muzzle solar aurora area pad lance psychic sonic projected phasic crystal ancient seeker
 illusory false phantom eye spinning wave ray blast spark force lightning pulse ultrasonic contract binding lion dragon
-bone edge sharp fetch elite tactical commercial advanced`.split(/\s+/));
+bone edge sharp fetch elite tactical commercial advanced cold tree sap pen`.split(/\s+/));
 
 /** Generic weapon words that base names don't cover. */
 const EXTRA = `sword blade weapon polearm staff shield gauntlet whip knife dagger axe club mace spear bow crossbow hammer
 javelin sling flail pick lance pike scythe sickle trident rapier scimitar glaive halberd baton cane stiletto dart shuriken
 bayonet maul morningstar cutlass sabre saber katana kukri machete harpoon bolas grenade firearm musket blunderbuss
-arquebus dogslicer horsechopper greataxe greatsword longsword shortsword longbow shortbow athame chisel scissors`.split(/\s+/);
+arquebus bomb minigun dogslicer horsechopper greataxe greatsword longsword shortsword longbow shortbow athame chisel scissors`.split(/\s+/);
 
 const words = new Set(EXTRA);
 for (const system of ["pf2e", "sf2e"]) {
@@ -45,7 +45,9 @@ for (const system of ["pf2e", "sf2e"]) {
   for await (const [key, item] of db.iterator()) {
     if (!key.startsWith("!items!") || item.type !== "weapon" || item.system?.category === "unarmed") continue;
     const base = item.system?.baseItem ?? item.system?.slug ?? item.name;
-    for (const w of String(base).toLowerCase().split(/[^a-z]+/)) if (w.length > 3) words.add(w);
+    // Only the noun at the end: "black-claw-spear" gives "spear", not "black" or "claw".
+    const noun = String(base).toLowerCase().split(/[^a-z]+/).filter(Boolean).at(-1);
+    if (noun?.length > 2) words.add(noun);
   }
   await db.close();
   fs.rmSync(tmp, { recursive: true, force: true });

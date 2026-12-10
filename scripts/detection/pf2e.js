@@ -4,10 +4,14 @@
  * No Foundry globals.
  */
 import { DATA_ID } from "../constants.js";
+import { heldItems } from "./held.js";
 import { classifyName, normalizeName } from "./names.js";
 
-/** Weapon kinds, in display order. "dual" replaces "melee" when two melee weapons are in hand. */
-export const KINDS = ["melee", "dual", "ranged", "polearm", "brawler", "natural", "unarmed"];
+/** Icon kinds, in display order. "dual" is the crossed swords for a second weapon of the same kind. */
+export const KINDS = ["melee", "dual", "ranged", "polearm", "brawler", "natural", "unarmed", "item"];
+
+/** Shield attachments show nothing until used in an attack. */
+export const SHIELD_ATTACKS = new Set(["shield-boss", "shield-spikes"]);
 
 /** Effect slugs of the tags the GM drags onto an actor from the Effects pack. */
 export const TAGS = {
@@ -37,7 +41,49 @@ function strikeIsRanged(item) {
 }
 
 const isWeaponItem = (item) =>
-  item.type === "weapon" && item.system?.category !== "unarmed" && item.system?.equipped?.carryType !== "dropped";
+  item.type === "weapon" &&
+  item.system?.category !== "unarmed" &&
+  !SHIELD_ATTACKS.has(item.system?.baseItem) &&
+  item.system?.equipped?.carryType !== "dropped";
+
+/**
+ * Readied or Armed for a weapon item. Polearms and staves need two hands, and so does any melee
+ * weapon that can only be used that way. Ranged weapons are Readied while held.
+ */
+function weaponState(item, kind) {
+  const { carryType, handsHeld = 0 } = item.system.equipped ?? {};
+  if (carryType !== "held") return "armed";
+  const needsTwo = kind === "polearm" || (kind === "melee" && item.system.usage?.value === "held-in-two-hands");
+  return needsTwo && handsHeld < 2 ? "armed" : "ready";
+}
+
+/** Average damage of a weapon's die, to pick the primary of two. */
+const dieSize = (item) => Number(String(item.system.damage?.die ?? "d0").slice(1)) * (item.system.damage?.dice ?? 1);
+
+/**
+ * Put the weapons into the primary, offhand and carried icons.
+ *
+ * @param {{ kind: string, state: string }[]} hands  Weapons in hand (or attacks without hand data), best first.
+ * @param {Map<string, string>} others  kind -> state for the rest.
+ */
+function arrange(hands, others) {
+  const icons = [];
+  const [first, ...rest] = hands;
+  if (first) icons.push({ ...first, slot: "primary" });
+  // A second weapon of the primary's kind needs real hand data; two attack names don't make two hands.
+  const second = rest.find((w) => w.kind !== first.kind || w.inHand);
+  if (second) {
+    const state = second.state;
+    icons.push({ kind: second.kind === first.kind ? "dual" : second.kind, state, slot: "offhand" });
+  }
+  const shown = new Set(icons.map((i) => i.kind));
+  for (const w of [...rest, ...[...others].map(([kind, state]) => ({ kind, state }))]) {
+    if (shown.has(w.kind)) continue;
+    shown.add(w.kind);
+    icons.push({ kind: w.kind, state: w.state });
+  }
+  return icons.map(({ kind, state, slot }) => (slot ? { kind, state, slot } : { kind, state }));
+}
 
 /**
  * Detect an actor's icons.
@@ -45,10 +91,12 @@ const isWeaponItem = (item) =>
  * @param {object} actor  Source data: { type, system: { traits: { value } }, items: [], flags }.
  * @param {object} [options]
  * @param {boolean} [options.hideConcealable=false]  World setting: weapons with the concealable trait show nothing until revealed.
- * @returns {{ icons: { kind: string, state: "ready"|"armed"|null }[], sources: object[] }}
- *   icons in KINDS order; state is null for natural and unarmed.
+ * @param {boolean} [options.countFists=false]  World setting: a humanoid fist counts as a natural attack.
+ * @returns {{ icons: { kind: string, state: "ready"|"armed"|null, slot?: "primary"|"offhand" }[], sources: object[] }}
+ *   icons in KINDS order; state is null for natural, unarmed and item. Icons without a slot are
+ *   carried weapons, natural attacks and unarmed.
  */
-export function detect(actor, { hideConcealable = false } = {}) {
+export function detect(actor, { hideConcealable = false, countFists = false } = {}) {
   const sources = [];
   if (!actor || actor.type === "vehicle" || actor.type === "loot" || actor.type === "party" || actor.type === "army") {
     return { icons: [], sources };
@@ -58,28 +106,23 @@ export function detect(actor, { hideConcealable = false } = {}) {
   const effectSlugs = new Set(items.filter((i) => i.type === "effect").map((i) => i.system?.slug));
   const readiness = actor.flags?.[DATA_ID]?.readiness ?? "auto";
 
-  /** kind -> "ready" | "armed" (ready wins). */
-  const weapons = new Map();
-  const add = (kind, state, source) => {
-    if (weapons.get(kind) !== "ready") weapons.set(kind, state);
-    sources.push({ kind, state, ...source });
+  /** Every weapon found: { kind, state, held (in hand), inHand (known from an item), die }. */
+  const weapons = [];
+  const add = (weapon, source) => {
+    weapons.push(weapon);
+    sources.push({ kind: weapon.kind, state: weapon.state, ...source });
   };
-  let natural = false;
-  let meleeInHand = 0;
-  let weaponCount = 0;
+  // Every character has a fist.
+  let natural = countFists && actor.type === "character";
   let concealableOnly = true;
 
   // Weapon items (characters, and NPC weapons their attacks link to).
   const weaponItems = items.filter(isWeaponItem);
   for (const item of weaponItems) {
     const kind = weaponKind(item);
-    const held = item.system.equipped?.carryType === "held";
-    const hands = item.system.equipped?.handsHeld ?? 0;
-    const state = kind === "polearm" ? (held && hands >= 2 ? "ready" : "armed") : held ? "ready" : "armed";
-    if (kind === "melee" && held) meleeInHand += 1;
-    weaponCount += 1;
+    const held = item.system.equipped?.carryType === "held" && (item.system.equipped.handsHeld ?? 0) > 0;
     if (!(item.system.traits?.value ?? []).includes("concealable")) concealableOnly = false;
-    add(kind, state, { from: "weapon", name: item.name });
+    add({ kind, state: weaponState(item, kind), held, inHand: held, die: dieSize(item) }, { from: "weapon", id: item._id, name: item.name });
   }
 
   // NPC and hazard attacks not covered by a weapon item.
@@ -90,15 +133,14 @@ export function detect(actor, { hideConcealable = false } = {}) {
     if ((linked && weaponIds.has(linked)) || weaponNames.has(normalizeName(strike.name))) continue;
     const ranged = strikeIsRanged(strike);
     if (actor.type === "hazard") {
-      add(ranged ? "ranged" : "melee", "ready", { from: "hazard", name: strike.name });
+      add({ kind: ranged ? "ranged" : "melee", state: "ready", held: true }, { from: "hazard", name: strike.name });
       concealableOnly = false;
-      weaponCount += 1;
       continue;
     }
     let cls = classifyName(strike.name);
     const unarmedTrait = (strike.system?.traits?.value ?? []).includes("unarmed");
     if (cls === null && unarmedTrait) cls = "natural";
-    if (cls === "basic" && !traits.has("humanoid")) cls = "natural";
+    if (cls === "basic" && (countFists || !traits.has("humanoid"))) cls = "natural";
     // Built-in weapons only on machines; a dragon's "laser beam" is innate magic.
     if (cls === "tech" && !MACHINE_TRAITS.some((t) => traits.has(t))) cls = "innate";
     sources.push({ from: "strike", name: strike.name, class: cls });
@@ -108,9 +150,9 @@ export function detect(actor, { hideConcealable = false } = {}) {
       // objects are only Armed, and thrown ones are ranged.
       const thrown = (strike.system?.traits?.value ?? []).some((t) => t.startsWith("thrown"));
       const kind = ranged || (cls === "improvised" && thrown) ? "ranged" : "melee";
-      add(kind, cls === "improvised" ? "armed" : "ready", { from: "strike", name: strike.name });
+      const state = cls === "improvised" ? "armed" : "ready";
+      add({ kind, state, held: state === "ready" }, { from: "strike", name: strike.name });
       concealableOnly = false;
-      weaponCount += 1;
     }
   }
 
@@ -128,33 +170,31 @@ export function detect(actor, { hideConcealable = false } = {}) {
     }
   }
 
-  if (meleeInHand >= 2) {
-    weapons.delete("melee");
-    weapons.set("dual", "ready");
-  }
-
   // Tags and the readiness toggle.
-  if (effectSlugs.has(TAGS.alwaysReady)) for (const kind of weapons.keys()) weapons.set(kind, "ready");
   const hidden =
     readiness === "hidden" ||
     effectSlugs.has(TAGS.hiddenWeapon) ||
-    (hideConcealable && readiness === "auto" && weaponCount > 0 && concealableOnly);
-  if (hidden) weapons.clear();
-  else if (readiness === "ready" || readiness === "armed") {
-    for (const kind of weapons.keys()) weapons.set(kind, kind === "dual" && readiness === "armed" ? "armed" : readiness);
-    if (readiness === "armed" && weapons.has("dual")) {
-      weapons.delete("dual");
-      weapons.set("melee", "armed");
+    (hideConcealable && readiness === "auto" && weapons.length > 0 && concealableOnly);
+  if (hidden) weapons.length = 0;
+  const forced = effectSlugs.has(TAGS.alwaysReady) ? "ready" : readiness;
+  if (forced === "ready" || forced === "armed") {
+    for (const weapon of weapons) {
+      weapon.state = readiness === "armed" ? "armed" : "ready";
+      weapon.held = weapon.state === "ready";
     }
   }
-  if (effectSlugs.has(TAGS.martialArtist)) weapons.set("brawler", "ready");
+  if (effectSlugs.has(TAGS.martialArtist)) weapons.push({ kind: "brawler", state: "ready", held: true });
 
-  const icons = [];
-  for (const kind of KINDS) {
-    if (weapons.has(kind)) icons.push({ kind, state: weapons.get(kind) });
-  }
+  // Readied weapons first, then the bigger die.
+  const rank = (w) => (w.state === "ready" ? 1000 : 0) + (w.die ?? 0);
+  const hands = weapons.filter((w) => w.held).sort((a, b) => rank(b) - rank(a));
+  const others = new Map();
+  for (const w of weapons.filter((w) => !w.held)) if (others.get(w.kind) !== "ready") others.set(w.kind, w.state);
+
+  const icons = arrange(hands, others);
   if (natural) icons.push({ kind: "natural", state: null });
   if (!icons.length) icons.push({ kind: "unarmed", state: null });
+  if (heldItems(actor).length && !icons.some((i) => i.slot === "offhand")) icons.push({ kind: "item", state: null, slot: "offhand" });
   icons.sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind));
   return { icons, sources };
 }
