@@ -14,4 +14,4 @@ export const prodActive = () => PACKAGE_ID !== DATA_ID && !!game.modules.get(DAT
 export const I18N_ROOT = "ARMED";
 
 /** CSS class prefix. A literal, never built from the id: the dev build rewrites ids in scripts, not styles. */
-export const CSS = "oad";
+export const CSS = "om-armed";
