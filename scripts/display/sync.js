@@ -50,16 +50,21 @@ function watched(actor) {
 const inCombat = (actor) =>
   game.combats.some((c) => c.started && c.combatants.some((cb) => cb.actor?.uuid === actor.uuid));
 
-/** The icons an actor should have, keyed by effect slug, with whether each shows on the token. */
-function wanted(actor) {
+/** What an actor shows right now, and what that was worked out from. */
+export function evaluate(actor) {
   const data = actor.toObject();
-  const adapter = adapterFor(game.system.id);
-  let icons = composeIcons(adapter.detect(data).icons, {
-    item: heldItems(data).length > 0,
-    revealed: data.flags?.[DATA_ID]?.revealed ?? [],
-  });
+  const detection = adapterFor(game.system.id).detect(data);
+  const flags = data.flags?.[DATA_ID] ?? {};
+  const state = { readiness: flags.readiness ?? "auto", overrides: flags.slots ?? {}, revealed: flags.revealed ?? [] };
+  let icons = composeIcons(detection.icons, { item: heldItems(data).length > 0, ...state });
   // A hazard without attacks is not an unarmed creature.
   if (actor.type === "hazard") icons = icons.filter((i) => i.kind !== "unarmed");
+  return { data, detection, icons, ...state };
+}
+
+/** The icons an actor should have, keyed by effect slug, with whether each shows on the token. */
+function wanted(actor) {
+  const { icons } = evaluate(actor);
 
   const matrix = fullMatrix(game.settings.get(DATA_ID, "display"));
   const column = inCombat(actor) ? "combat" : "exploration";
@@ -71,7 +76,7 @@ function wanted(actor) {
   return out;
 }
 
-const imagePath = (icon) => `modules/${PACKAGE_ID}/icons/${iconKey(icon)}.svg`;
+export const imagePath = (icon) => `modules/${PACKAGE_ID}/icons/${iconKey(icon)}.svg`;
 
 function effectSource(slug, { icon, show }) {
   return {
@@ -125,15 +130,32 @@ async function onAttack(message) {
   if (added.length) await actor.update({ [`flags.${DATA_ID}.revealed`]: [...known, ...added] });
 }
 
-/** Back to automatic: forget attack reveals and overrides. Defaults to the selected tokens. */
-export async function resetToAuto(actors = canvas.tokens.controlled.map((t) => t.actor)) {
-  if (!game.user.isGM) return;
-  const list = actors.filter(Boolean);
-  if (!list.length) return ui.notifications.warn(game.i18n.localize(`${I18N_ROOT}.Notify.SelectToken`));
-  for (const actor of list) {
-    await actor.update({ [`flags.${DATA_ID}.revealed`]: [], [`flags.${DATA_ID}.readiness`]: "auto" });
+/** The GM, or an owner when the world lets players override. */
+export const canOverride = (actor) =>
+  !!actor && ACTOR_TYPES.has(actor.type) && (game.user.isGM || (game.settings.get(DATA_ID, "playerOverride") && actor.isOwner));
+
+const AUTO_SLOTS = { primary: "auto", offhand: "auto", natural: "auto" };
+
+/** Write overrides to each actor. A change by hand replaces what earlier attacks revealed. */
+async function write(actors, readiness, slots) {
+  for (const actor of actors.filter(canOverride)) {
+    const changes = { [`flags.${DATA_ID}.revealed`]: [], [`flags.${DATA_ID}.readiness`]: readiness };
+    for (const [slot, value] of Object.entries(slots)) changes[`flags.${DATA_ID}.slots.${slot}`] = value;
+    await actor.update(changes);
     schedule(actor);
   }
+}
+
+export const setSlot = (actors, slot, value) => write(actors, "auto", { [slot]: value });
+
+/** Show no weapons until one is used in an attack or the actor is set back to Auto. */
+export const hide = (actors) => write(actors, "hidden", AUTO_SLOTS);
+
+/** Back to automatic: forget attack reveals and overrides. Defaults to the selected tokens. */
+export async function resetToAuto(actors = canvas.tokens.controlled.map((t) => t.actor)) {
+  const list = actors.filter(canOverride);
+  if (!list.length) return ui.notifications.warn(game.i18n.localize(`${I18N_ROOT}.Notify.SelectToken`));
+  await write(list, "auto", AUTO_SLOTS);
 }
 
 export function registerSync() {

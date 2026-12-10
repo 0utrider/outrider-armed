@@ -28,3 +28,58 @@
 .om-armed-window .form-footer button {
   flex: 1;
 }
+
+.om-armed-window {
+  --om-armed-brand: #7000d6;
+  --om-armed-brand-hover: #8f00ff;
+}
+
+.om-armed-window button:hover {
+  border-color: var(--om-armed-brand-hover);
+}
+
+.om-armed-window button.active {
+  background: var(--om-armed-brand);
+  border-color: var(--om-armed-brand-hover);
+  color: #fff;
+}
+
+.om-armed-quick-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5em;
+  min-height: 2.25rem;
+}
+
+.om-armed-quick-head img {
+  width: 2rem;
+  height: 2rem;
+  margin-left: 0.25rem;
+  border: none;
+}
+
+.om-armed-choices {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+.om-armed-choices button {
+  flex: 1;
+  min-width: 0;
+  padding: 0 0.25rem;
+}
+
+.om-armed-why {
+  margin: 0.5rem 0 0;
+  padding-left: 1.2em;
+  max-height: 9rem;
+  overflow-y: auto;
+  font-size: 0.85em;
+  opacity: 0.85;
+}
+
+.om-armed-quick-head span {
+  display: flex;
+}

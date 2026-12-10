@@ -1,7 +1,7 @@
 // Display tests. Run from the repo root: node --test tools/tests/
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { composeIcons, fullMatrix, iconKey, revealKinds, rowOf } from "../../scripts/display/compose.js";
+import { composeIcons, fullMatrix, iconKey, revealKinds, rowOf, slotsOf } from "../../scripts/display/compose.js";
 import { heldItems } from "../../scripts/detection/held.js";
 import * as pf2e from "../../scripts/detection/pf2e.js";
 
@@ -45,4 +45,29 @@ test("reveal: stowed weapon gives its kind, humanoid fist the brawler, jaws noth
   assert.deepEqual(revealKinds(pf2e, humanoid, weapon("Jaws", { category: "unarmed" })), []);
   const beast = { ...humanoid, type: "npc", system: { traits: { value: [] } } };
   assert.deepEqual(revealKinds(pf2e, beast, { _id: "a", name: "fist", type: "melee", system: {} }), []);
+});
+
+const detected = () => [{ kind: "melee", state: "ready" }, { kind: "ranged", state: "armed" }];
+const set = (overrides, extra = {}) => keys(composeIcons(detected(), { overrides, ...extra }));
+
+test("slots: first Readied weapon is primary, item or crossed swords the offhand", () => {
+  const icons = composeIcons(detected(), { item: true });
+  assert.equal(slotsOf(icons).primary.kind, "melee");
+  assert.equal(slotsOf(icons).offhand.kind, "item");
+});
+
+test("overrides: unset slots stay automatic", () => {
+  assert.equal(set({ primary: "auto" }), "melee-ready ranged-armed");
+  assert.equal(set({ primary: "ranged:ready" }), "ranged-ready");
+  assert.equal(set({ primary: "melee:armed" }), "melee-armed ranged-armed");
+  assert.equal(set({ offhand: "melee:ready" }), "melee-ready ranged-armed dual-ready");
+  assert.equal(set({ offhand: "item" }), "melee-ready ranged-armed item");
+  assert.equal(set({ offhand: "none" }, { item: true }), "melee-ready ranged-armed");
+  assert.equal(set({ natural: "on" }), "melee-ready ranged-armed natural");
+});
+
+test("overrides: nothing left is unarmed, and an attack still reveals", () => {
+  const sword = [{ kind: "melee", state: "ready" }];
+  assert.equal(keys(composeIcons(sword, { overrides: { primary: "none" } })), "unarmed");
+  assert.equal(keys(composeIcons(sword, { overrides: { primary: "melee:armed" }, revealed: ["melee"] })), "melee-ready");
 });

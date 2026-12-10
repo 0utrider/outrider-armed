@@ -1,0 +1,8 @@
+{
+  "_id": "armedMacroQuick1",
+  "name": "Armed: Quick select",
+  "type": "script",
+  "img": "icons/svg/combat.svg",
+  "scope": "global",
+  "command": "const ids = [\"outrider-armed\", \"outrider-armed-dev\"];\nconst api = ids.map((id) => game.modules.get(id)).find((m) => m?.active && m.api)?.api;\nawait api?.quickSelect();"
+}

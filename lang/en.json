@@ -3,11 +3,11 @@
     "Settings": {
       "playerOverride": {
         "Name": "Players can override",
-        "Hint": "Let players set the Armed, Natural and Unarmed icons on the characters they own. The GM can always override."
+        "Hint": "Let players use quick select on the tokens they own. The GM can always use it."
       },
       "showIcons": {
         "Name": "Show icons",
-        "Hint": "Show the Armed, Natural and Unarmed icons on tokens on your screen."
+        "Hint": "Show the Armed & Dangerous icons on tokens on your screen."
       },
       "defaults": {
         "Name": "Defaults",
@@ -56,6 +56,43 @@
     },
     "Notify": {
       "SelectToken": "Select a token first."
+    },
+    "Quick": {
+      "Title": "Quick select",
+      "More": "(+{count} more)",
+      "Auto": "Auto",
+      "Hide": "Hide weapons",
+      "Slot": {
+        "primary": "Primary",
+        "offhand": "Offhand",
+        "natural": "Natural weapons"
+      },
+      "Choice": {
+        "auto": "Auto",
+        "melee": "Melee",
+        "ranged": "Ranged",
+        "polearm": "Polearm",
+        "item": "Item",
+        "none": "None",
+        "on": "On",
+        "off": "Off",
+        "ready": "Readied",
+        "armed": "Armed"
+      },
+      "Why": {
+        "Held": "{name}: held, {hands} hand(s)",
+        "Worn": "{name}: worn, not in hand",
+        "Stowed": "{name}: stowed",
+        "Hazard": "{name}: hazard attack",
+        "NaturalAttack": "{name}: natural attack",
+        "WeaponAttack": "{name}: weapon attack",
+        "NoIcon": "{name}: shows no icon",
+        "Item": "{name}: in hand",
+        "Tag": "{name}",
+        "Hidden": "Weapons are hidden",
+        "Set": "Set by hand",
+        "Revealed": "Revealed by an attack"
+      }
     }
   }
 }

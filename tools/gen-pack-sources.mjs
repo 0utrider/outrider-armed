@@ -7,9 +7,9 @@ const TAGS = [
   ["armedTagReady001", "armed-tag-always-ready", "Always Ready (tag)", "icons/svg/sword.svg", "Every weapon it carries counts as Readied."],
   ["armedTagHidden01", "armed-tag-hidden-weapon", "Hidden Weapon (tag)", "icons/svg/mystery-man.svg", "No weapon icon until it attacks."],
 ];
-const MACRO = `const ids = ["outrider-armed", "outrider-armed-dev"];
+const macro = (call) => `const ids = ["outrider-armed", "outrider-armed-dev"];
 const api = ids.map((id) => game.modules.get(id)).find((m) => m?.active && m.api)?.api;
-await api?.auto();`;
+await api?.${call}();`;
 
 const write = (pack, name, doc) => {
   fs.mkdirSync(`packs/_source/${pack}`, { recursive: true });
@@ -26,5 +26,9 @@ for (const pack of ["outrider-armed-effects", "outrider-armed-effects-sf2e"]) {
 }
 write("outrider-armed-macros", "armed-auto", {
   _id: "armedMacroAuto01", name: "Armed: Auto (selected)", type: "script", img: "icons/svg/clockwork.svg",
-  scope: "global", command: MACRO,
+  scope: "global", command: macro("auto"),
+});
+write("outrider-armed-macros", "armed-quick-select", {
+  _id: "armedMacroQuick1", name: "Armed: Quick select", type: "script", img: "icons/svg/combat.svg",
+  scope: "global", command: macro("quickSelect"),
 });
