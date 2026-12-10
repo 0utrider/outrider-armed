@@ -9,10 +9,11 @@ export const COLUMNS = ["exploration", "combat"];
 /** "token": on the token and in the effects panel. "panel": panel only. "none": no effect. */
 export const MODES = ["token", "panel", "none"];
 
+// In a fight the board stays clear: creatures are taken to be armed, and tokens fill with other markers.
 export const DEFAULT_MATRIX = {
-  ready: { exploration: "token", combat: "token" },
-  natural: { exploration: "token", combat: "token" },
-  item: { exploration: "token", combat: "token" },
+  ready: { exploration: "token", combat: "panel" },
+  natural: { exploration: "token", combat: "panel" },
+  item: { exploration: "token", combat: "panel" },
   armed: { exploration: "token", combat: "panel" },
   unarmed: { exploration: "none", combat: "panel" },
 };

@@ -34,6 +34,7 @@ test("matrix: defaults fill gaps, rows follow state", () => {
   const m = fullMatrix({ item: { combat: "none" }, armed: { exploration: "bogus" } });
   assert.equal(m.item.combat, "none");
   assert.equal(m.item.exploration, "token");
+  assert.equal(m.ready.combat, "panel");
   assert.equal(m.armed.exploration, "token");
   assert.equal(rowOf({ kind: "melee", state: "armed" }), "armed");
   assert.equal(rowOf({ kind: "natural", state: null }), "natural");
