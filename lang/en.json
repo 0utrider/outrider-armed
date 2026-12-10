@@ -8,12 +8,54 @@
       "showIcons": {
         "Name": "Show icons",
         "Hint": "Show the Armed, Natural and Unarmed icons on tokens on your screen."
+      },
+      "defaults": {
+        "Name": "Defaults",
+        "Label": "Open Defaults",
+        "Hint": "Choose which states show on tokens, in and out of combat."
       }
     },
-    "State": {
-      "armed": "Armed",
-      "natural": "Natural",
-      "unarmed": "Unarmed"
+    "Window": {
+      "Title": "Armed & Dangerous",
+      "Defaults": "Defaults",
+      "Hint": "Token: on the token and in the effects panel. Panel: effects panel only, when the token is selected. None: no icon.",
+      "State": "State",
+      "Reset": "Reset Defaults",
+      "Save": "Save",
+      "Mode": {
+        "token": "Token",
+        "panel": "Panel",
+        "none": "None"
+      },
+      "Column": {
+        "exploration": "Exploration",
+        "combat": "Combat"
+      },
+      "Row": {
+        "ready": "Readied",
+        "natural": "Natural",
+        "item": "Held item",
+        "armed": "Armed",
+        "unarmed": "Unarmed"
+      }
+    },
+    "Effect": {
+      "melee-ready": "Readied: melee",
+      "melee-armed": "Armed: melee",
+      "ranged-ready": "Readied: ranged",
+      "ranged-armed": "Armed: ranged",
+      "polearm-ready": "Readied: polearm",
+      "polearm-armed": "Armed: polearm",
+      "dual-ready": "Readied: two weapons",
+      "dual-armed": "Armed: two weapons",
+      "brawler-ready": "Readied: brawler",
+      "brawler-armed": "Armed: brawler",
+      "natural": "Natural weapons",
+      "unarmed": "Unarmed",
+      "item": "Holding an item"
+    },
+    "Notify": {
+      "SelectToken": "Select a token first."
     }
   }
 }

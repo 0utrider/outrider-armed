@@ -1,10 +1,18 @@
 import { DATA_ID, PACKAGE_ID, prodActive } from "./constants.js";
 import { registerSettings } from "./settings.js";
+import { adapterFor } from "./detection/index.js";
+import { registerSync, resetToAuto } from "./display/sync.js";
+import { patchToken } from "./display/token.js";
 import { packsNeedPlacement, supported, syncModulePacks } from "./lib/outrider-mods.js";
 
 Hooks.once("init", () => {
   if (prodActive()) return;
   registerSettings();
+});
+
+Hooks.once("setup", () => {
+  if (prodActive() || !adapterFor(game.system.id)) return;
+  patchToken();
 });
 
 Hooks.once("ready", async () => {
@@ -21,6 +29,10 @@ Hooks.once("ready", async () => {
     } catch (err) {
       console.error(`${PACKAGE_ID} | pack placement failed`, err);
     }
+  }
+  if (adapterFor(game.system.id)) {
+    game.modules.get(PACKAGE_ID).api = { auto: resetToAuto };
+    registerSync();
   }
   console.log(`${PACKAGE_ID} | ready`);
 });

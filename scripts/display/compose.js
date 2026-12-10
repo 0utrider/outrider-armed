@@ -1,0 +1,85 @@
+/**
+ * Turn detection output into the icons to show. Pure functions, no Foundry globals.
+ */
+import { classifyName } from "../detection/names.js";
+
+/** Matrix rows, in the order the settings window lists them. */
+export const ROWS = ["ready", "natural", "item", "armed", "unarmed"];
+export const COLUMNS = ["exploration", "combat"];
+/** "token": on the token and in the effects panel. "panel": panel only. "none": no effect. */
+export const MODES = ["token", "panel", "none"];
+
+export const DEFAULT_MATRIX = {
+  ready: { exploration: "token", combat: "token" },
+  natural: { exploration: "token", combat: "token" },
+  item: { exploration: "token", combat: "token" },
+  armed: { exploration: "token", combat: "panel" },
+  unarmed: { exploration: "none", combat: "panel" },
+};
+
+/** A stored matrix with anything missing or unknown filled from the defaults. */
+export function fullMatrix(stored) {
+  const out = {};
+  for (const row of ROWS) {
+    out[row] = {};
+    for (const col of COLUMNS) {
+      const mode = stored?.[row]?.[col];
+      out[row][col] = MODES.includes(mode) ? mode : DEFAULT_MATRIX[row][col];
+    }
+  }
+  return out;
+}
+
+/** The matrix row an icon belongs to. Weapon kinds go by state, the rest by kind. */
+export const rowOf = (icon) => icon.state ?? icon.kind;
+
+/** File stem of an icon, also the tail of its effect slug: "melee-ready", "natural". */
+export const iconKey = (icon) => (icon.state ? `${icon.kind}-${icon.state}` : icon.kind);
+
+/**
+ * @param {object[]} detected  Icons from the detection adapter.
+ * @param {object} options
+ * @param {boolean} [options.item]  Something that is not a weapon or shield is in hand.
+ * @param {string[]} [options.revealed]  Weapon kinds shown by an attack roll; they count as Readied.
+ */
+export function composeIcons(detected, { item = false, revealed = [] } = {}) {
+  let icons = detected.map((i) => ({ ...i }));
+  for (const kind of revealed) {
+    // A drawn pair shows as "dual"; a melee attack must not add a second icon beside it.
+    if (kind === "melee" && icons.some((i) => i.kind === "dual")) continue;
+    const found = icons.find((i) => i.kind === kind);
+    if (found) found.state = "ready";
+    else icons.push({ kind, state: "ready" });
+  }
+  if (icons.some((i) => i.kind !== "unarmed")) icons = icons.filter((i) => i.kind !== "unarmed");
+  // Two weapons show the weapon and the crossed swords beside it. Detection reports "dual" alone.
+  const dual = icons.findIndex((i) => i.kind === "dual");
+  if (dual >= 0 && !icons.some((i) => i.kind === "melee")) icons.splice(dual, 0, { kind: "melee", state: icons[dual].state });
+  if (item) icons.push({ kind: "item", state: null });
+  return icons;
+}
+
+/**
+ * Weapon kinds an attack with this item gives away.
+ *
+ * @param {object} adapter  Detection adapter.
+ * @param {object} actor    Actor source data.
+ * @param {object} item     Source data of the weapon or NPC attack that was rolled.
+ */
+export function revealKinds(adapter, actor, item) {
+  if (item?.type !== "weapon" && item?.type !== "melee") return [];
+  const humanoid = (actor.system?.traits?.value ?? []).includes("humanoid");
+  const unarmed = item.type === "weapon" && item.system?.category === "unarmed";
+  const cls = classifyName(item.name);
+  if (unarmed || (item.type === "melee" && cls === "basic")) {
+    // Jaws and claws are natural, which is always shown already.
+    return humanoid && cls !== "natural" && cls !== "touch" ? ["brawler"] : [];
+  }
+  const linked = item.flags?.pf2e?.linkedWeapon;
+  const weapon = linked ? (actor.items ?? []).find((i) => i._id === linked) : null;
+  const probe = { type: actor.type, system: actor.system, flags: {}, items: weapon ? [item, weapon] : [item] };
+  return adapter
+    .detect(probe)
+    .icons.map((i) => i.kind)
+    .filter((kind) => kind === "melee" || kind === "ranged" || kind === "polearm");
+}

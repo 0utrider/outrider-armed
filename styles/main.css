@@ -1,1 +1,30 @@
 /* Outrider's Armed & Dangerous. Class prefix `om-armed-` (literal, see scripts/constants.js). */
+
+.om-armed-matrix th {
+  text-align: left;
+}
+
+.om-armed-dot {
+  display: inline-block;
+  width: 0.8em;
+  height: 0.8em;
+  margin-right: 0.4em;
+  border: 1px solid #000;
+  border-radius: 50%;
+}
+
+.om-armed-dot[data-row="ready"] { background: #d62828; }
+.om-armed-dot[data-row="natural"] { background: #f77f00; }
+.om-armed-dot[data-row="item"] { background: #ff6fb5; }
+.om-armed-dot[data-row="armed"] { background: #f2c200; }
+.om-armed-dot[data-row="unarmed"] { background: #2e9e44; }
+
+.om-armed-window .form-footer {
+  display: flex;
+  gap: 0.5em;
+  margin-top: 0.75em;
+}
+
+.om-armed-window .form-footer button {
+  flex: 1;
+}

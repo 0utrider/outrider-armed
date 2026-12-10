@@ -1,0 +1,19 @@
+{
+  "_id": "armedTagMartArt1",
+  "name": "Martial Artist (tag)",
+  "type": "effect",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "slug": "armed-tag-martial-artist",
+    "description": {
+      "value": "<p>Shows this creature as a brawler.</p>"
+    },
+    "tokenIcon": {
+      "show": false
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited"
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "_id": "armedTagReady001",
+  "name": "Always Ready (tag)",
+  "type": "effect",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "slug": "armed-tag-always-ready",
+    "description": {
+      "value": "<p>Every weapon it carries counts as Readied.</p>"
+    },
+    "tokenIcon": {
+      "show": false
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited"
+    }
+  }
+}

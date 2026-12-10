@@ -1,0 +1,19 @@
+{
+  "_id": "armedTagHidden01",
+  "name": "Hidden Weapon (tag)",
+  "type": "effect",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "slug": "armed-tag-hidden-weapon",
+    "description": {
+      "value": "<p>No weapon icon until it attacks.</p>"
+    },
+    "tokenIcon": {
+      "show": false
+    },
+    "duration": {
+      "value": -1,
+      "unit": "unlimited"
+    }
+  }
+}
