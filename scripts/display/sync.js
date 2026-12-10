@@ -2,7 +2,7 @@
  * Keeps each actor's icon effects in step with what detection says. Effects are document writes, so
  * only the active GM does them.
  */
-import { DATA_ID, I18N_ROOT, PACKAGE_ID } from "../constants.js";
+import { AUTO_TAG_NAME, DATA_ID, I18N_ROOT, PACKAGE_ID } from "../constants.js";
 import { adapterFor } from "../detection/index.js";
 import { TAGS } from "../detection/pf2e.js";
 import { composeIcons, fullMatrix, iconKey, revealKinds, rowOf } from "./compose.js";
@@ -128,7 +128,7 @@ async function sync(actor) {
 /** The Martial Artist tag added by an unarmed strike, as in the Effects pack. */
 const martialArtistSource = () => ({
   type: "effect",
-  name: "Martial Artist (tag)",
+  name: AUTO_TAG_NAME,
   img: "icons/svg/combat.svg",
   system: {
     slug: TAGS.martialArtist,

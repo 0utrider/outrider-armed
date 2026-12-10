@@ -2,13 +2,15 @@
  * Token drawing for the icon effects: no dark square behind them, no floating text when they come
  * and go, and the per-client "show icons" switch.
  */
-import { DATA_ID, I18N_ROOT, PACKAGE_ID } from "../constants.js";
+import { AUTO_TAG_NAME, DATA_ID, I18N_ROOT, PACKAGE_ID } from "../constants.js";
 
 const ours = (src) => String(src).includes(`modules/${PACKAGE_ID}/icons/`);
 
 /** On removal the system passes only the name, so match that as well as the flag. */
 const isIconEffect = (item) =>
-  !!item?.flags?.[DATA_ID]?.icon || Object.values(game.i18n.translations[I18N_ROOT]?.Effect ?? {}).includes(item?.name);
+  !!item?.flags?.[DATA_ID]?.icon ||
+  !!item?.flags?.[DATA_ID]?.revealedTag ||
+  item?.name === AUTO_TAG_NAME || Object.values(game.i18n.translations[I18N_ROOT]?.Effect ?? {}).includes(item?.name);
 
 export function patchToken() {
   const proto = CONFIG.Token.objectClass.prototype;

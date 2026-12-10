@@ -11,6 +11,9 @@ export const PACKAGE_ID = new URL(import.meta.url).pathname.match(/\/modules\/([
 /** True when this is a dev build and the prod module is also active in the world; the dev build then stays idle. */
 export const prodActive = () => PACKAGE_ID !== DATA_ID && !!game.modules.get(DATA_ID)?.active;
 
+/** Name of the tag an unarmed strike adds. */
+export const AUTO_TAG_NAME = "Martial Artist (tag)";
+
 export const I18N_ROOT = "ARMED";
 
 /** CSS class prefix. A literal, never built from the id: the dev build rewrites ids in scripts, not styles. */
