@@ -1,6 +1,7 @@
 /**
  * Turn detection output into the icons to show. Pure functions, no Foundry globals.
  */
+import { SHIELD_ATTACKS } from "../detection/pf2e.js";
 import { classifyName } from "../detection/names.js";
 
 /** Matrix rows, in the order the settings window lists them. */
@@ -40,15 +41,11 @@ export const iconKey = (icon) => (icon.state ? `${icon.kind}-${icon.state}` : ic
 /** Kinds a hand can hold. "dual" is the crossed swords for a second weapon of the same kind. */
 export const HAND_KINDS = ["melee", "ranged", "polearm"];
 
-/**
- * Which icons stand for the two hands. Detection has no left or right: the primary is the first
- * Readied weapon, the offhand the crossed swords, a second Readied weapon or a held item.
- */
+/** The icons that stand for the two hands. */
 export function slotsOf(icons) {
-  const hands = icons.filter((i) => HAND_KINDS.includes(i.kind) && i.state === "ready");
   return {
-    primary: hands[0] ?? null,
-    offhand: icons.find((i) => i.kind === "dual") ?? hands[1] ?? icons.find((i) => i.kind === "item") ?? null,
+    primary: icons.find((i) => i.slot === "primary") ?? null,
+    offhand: icons.find((i) => i.slot === "offhand") ?? null,
   };
 }
 
@@ -65,40 +62,46 @@ function applyOverrides(icons, overrides) {
   const primary = parseSlot(overrides.primary);
   const offhand = parseSlot(overrides.offhand);
   let out = icons.filter((i) => !(primary && i === auto.primary) && !(offhand && i === auto.offhand));
-  if (primary && primary.kind !== "none") out = [primary, ...out.filter((i) => i.kind !== primary.kind)];
+  // Crossed swords mean a second weapon like the primary, so they go when the primary changes kind.
+  if (primary && primary.kind !== auto.primary?.kind) out = out.filter((i) => i.kind !== "dual");
+  if (primary && primary.kind !== "none") {
+    out = [{ ...primary, slot: "primary" }, ...out.filter((i) => i.slot || i.kind !== primary.kind)];
+  }
   if (offhand && offhand.kind !== "none") {
     const second = offhand.kind === (primary ?? auto.primary)?.kind;
-    const icon = second ? { kind: "dual", state: offhand.state } : offhand;
+    const icon = { kind: second ? "dual" : offhand.kind, state: offhand.state, slot: "offhand" };
     out = [...out.filter((i) => i.kind !== icon.kind), icon];
   }
+  // Two hands never show the same kind twice.
+  const { primary: first, offhand: second } = slotsOf(out);
+  if (first && second && first.kind === second.kind) second.kind = "dual";
   if (overrides.natural === "off") out = out.filter((i) => i.kind !== "natural");
   if (overrides.natural === "on" && !out.some((i) => i.kind === "natural")) out.push({ kind: "natural", state: null });
   return out;
+}
+
+/** An attack gave this weapon kind away: Readied, in a free hand slot if there is one. */
+function reveal(icons, kind) {
+  const found = icons.filter((i) => i.kind === kind || (kind === "melee" && i.kind === "dual"));
+  if (!found.length) icons.push((found[0] = { kind, state: "ready" }));
+  for (const icon of found) icon.state = "ready";
+  if (found.some((i) => i.slot)) return;
+  const { primary, offhand } = slotsOf(icons);
+  if (!primary) found[0].slot = "primary";
+  else if (!offhand) found[0].slot = "offhand";
 }
 
 /**
  * Detection, then the GM's slot overrides, then what attack rolls have given away.
  *
  * @param {object[]} detected  Icons from the detection adapter.
- * @param {object} options
- * @param {boolean} [options.item]  Something that is not a weapon or shield is in hand.
+ * @param {object} [options]
  * @param {object} [options.overrides]  { primary, offhand, natural } as stored on the actor.
  * @param {string[]} [options.revealed]  Weapon kinds shown by an attack roll; they count as Readied.
  */
-export function composeIcons(detected, { item = false, overrides = {}, revealed = [] } = {}) {
-  let icons = detected.map((i) => ({ ...i }));
-  // Two weapons show the weapon and the crossed swords beside it. Detection reports "dual" alone.
-  const dual = icons.findIndex((i) => i.kind === "dual");
-  if (dual >= 0 && !icons.some((i) => i.kind === "melee")) icons.splice(dual, 0, { kind: "melee", state: icons[dual].state });
-  if (item) icons.push({ kind: "item", state: null });
-
-  icons = applyOverrides(icons, overrides);
-
-  for (const kind of revealed) {
-    const found = icons.filter((i) => i.kind === kind || (kind === "melee" && i.kind === "dual"));
-    for (const icon of found) icon.state = "ready";
-    if (!found.length) icons.push({ kind, state: "ready" });
-  }
+export function composeIcons(detected, { overrides = {}, revealed = [] } = {}) {
+  let icons = applyOverrides(detected.map((i) => ({ ...i })), overrides);
+  for (const kind of revealed) reveal(icons, kind);
 
   // Unarmed shows when there is no weapon or natural icon.
   const armed = icons.some((i) => i.kind !== "unarmed" && i.kind !== "item");
@@ -122,6 +125,7 @@ export function revealKinds(adapter, actor, item) {
   const humanoid = (actor.system?.traits?.value ?? []).includes("humanoid");
   const unarmed = item.type === "weapon" && item.system?.category === "unarmed";
   const cls = classifyName(item.name);
+  if (SHIELD_ATTACKS.has(item.system?.baseItem) || cls === "shield") return ["melee"];
   if (unarmed || (item.type === "melee" && cls === "basic")) {
     // Jaws and claws are natural, which is always shown already.
     return humanoid && cls !== "natural" && cls !== "touch" ? ["brawler"] : [];

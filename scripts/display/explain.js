@@ -9,7 +9,7 @@ export function explain(data, detection, { readiness, revealed = [], overrides =
   const items = data.items ?? [];
   for (const source of detection.sources) {
     if (source.from === "weapon") {
-      const equipped = items.find((i) => i.type === "weapon" && i.name === source.name)?.system?.equipped;
+      const equipped = items.find((i) => i._id === source.id)?.system?.equipped;
       const carry = equipped?.carryType;
       if (carry === "held") lines.push({ key: "Held", data: { name: source.name, hands: equipped.handsHeld ?? 0 } });
       else lines.push({ key: carry === "stowed" ? "Stowed" : "Worn", data: { name: source.name } });

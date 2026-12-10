@@ -16,7 +16,12 @@ const SECTIONS = [
   {
     id: "general",
     icon: "fa-solid fa-sliders",
-    fields: [{ key: "showIcons" }, { key: "hoverIcons", gmOnly: true }, { key: "playerOverride", gmOnly: true }],
+    fields: [
+      { key: "showIcons" },
+      { key: "countFists", gmOnly: true },
+      { key: "hideConcealable", gmOnly: true },
+      { key: "hoverIcons", gmOnly: true }, { key: "playerOverride", gmOnly: true },
+    ],
   },
   {
     id: "defaults",
