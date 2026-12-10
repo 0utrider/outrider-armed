@@ -11,7 +11,7 @@ has natural attacks.
 
 Foundry VTT v13 or later (verified on v14). Pathfinder Second Edition and Starfinder Second Edition.
 
-<p align="center"><img src="docs/screenshots/tokens.webp" alt="Tokens on a map with red, yellow and orange weapon icons" width="720"></p>
+<p align="center"><img src="docs/screenshots/tokens.webp" alt="Tokens on a map with colored icons for readied, stowed and natural weapons and held items" width="720"></p>
 
 ## Install
 
