@@ -1,0 +1,1744 @@
+{
+ "system": "pf2e",
+ "version": "8.7.1",
+ "actors": [
+  {
+   "pack": "iconics",
+   "name": "Seelah (Level 1)",
+   "type": "character",
+   "system": {
+    "traits": {
+     "value": []
+    }
+   },
+   "items": [
+    {
+     "_id": "8EOw9lDjWUTDFTgi",
+     "name": "Torch",
+     "type": "equipment",
+     "system": {
+      "slug": "torch",
+      "traits": {
+       "value": []
+      },
+      "rules": [
+       {
+        "key": "Strike",
+        "category": "simple",
+        "predicate": [
+         {
+          "not": "lit-torch"
+         }
+        ]
+       },
+       {
+        "key": "Strike",
+        "category": "simple",
+        "predicate": [
+         "lit-torch"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "_id": "aJOUK50aFb0q5AcF",
+     "name": "Deific Weapon",
+     "type": "feat",
+     "system": {
+      "slug": "deific-weapon",
+      "traits": {
+       "value": [
+        "champion"
+       ]
+      },
+      "rules": [
+       {
+        "key": "Strike",
+        "predicate": [
+         "deity:primary:favored-weapon:fist"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "_id": "jJpusMlpVxoZZVGW",
+     "name": "Deific Weapon",
+     "type": "feat",
+     "system": {
+      "slug": "deific-weapon",
+      "traits": {
+       "value": [
+        "champion"
+       ]
+      },
+      "rules": [
+       {
+        "key": "Strike",
+        "predicate": [
+         "deity:primary:favored-weapon:fist"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "_id": "v1TglYClNbKvS6fr",
+     "name": "Steel Shield",
+     "type": "shield",
+     "system": {
+      "slug": "steel-shield",
+      "traits": {
+       "value": []
+      }
+     }
+    },
+    {
+     "_id": "xNoakPRbRnpdNbUN",
+     "name": "Longsword",
+     "type": "weapon",
+     "system": {
+      "slug": "longsword",
+      "traits": {
+       "value": [
+        "versatile-p"
+       ]
+      },
+      "baseItem": "longsword",
+      "category": "martial",
+      "group": "sword",
+      "range": null,
+      "usage": {
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "held",
+       "handsHeld": 1
+      }
+     }
+    },
+    {
+     "_id": "xXTjTbvNbDIn0iZC",
+     "name": "Shortbow",
+     "type": "weapon",
+     "system": {
+      "slug": "shortbow",
+      "traits": {
+       "value": [
+        "deadly-d10"
+       ]
+      },
+      "baseItem": "shortbow",
+      "category": "martial",
+      "group": "bow",
+      "range": 60,
+      "usage": {
+       "value": "held-in-one-plus-hands"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "pack": "iconics",
+   "name": "Amiri (Level 1)",
+   "type": "character",
+   "system": {
+    "traits": {
+     "value": []
+    }
+   },
+   "items": [
+    {
+     "_id": "D8stU1kx0HFKyIgb",
+     "name": "Torch",
+     "type": "equipment",
+     "system": {
+      "slug": "torch",
+      "traits": {
+       "value": []
+      },
+      "rules": [
+       {
+        "key": "Strike",
+        "category": "simple",
+        "predicate": [
+         {
+          "not": "lit-torch"
+         }
+        ]
+       },
+       {
+        "key": "Strike",
+        "category": "simple",
+        "predicate": [
+         "lit-torch"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "_id": "Tig73WbMSFJdTSyr",
+     "name": "Bastard Sword",
+     "type": "weapon",
+     "system": {
+      "slug": "bastard-sword",
+      "traits": {
+       "value": [
+        "two-hand-d12"
+       ]
+      },
+      "baseItem": "bastard-sword",
+      "category": "martial",
+      "group": "sword",
+      "range": null,
+      "usage": {
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    },
+    {
+     "_id": "qdX7kMKaDYvHMn9l",
+     "name": "Javelin",
+     "type": "weapon",
+     "system": {
+      "slug": "javelin",
+      "traits": {
+       "value": [
+        "thrown"
+       ]
+      },
+      "baseItem": "javelin",
+      "category": "simple",
+      "group": "dart",
+      "range": 30,
+      "usage": {
+       "canBeAmmo": false,
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "pack": "iconics",
+   "name": "Ezren (Level 1)",
+   "type": "character",
+   "system": {
+    "traits": {
+     "value": []
+    }
+   },
+   "items": [
+    {
+     "_id": "epNtNWhBdtOOmHYs",
+     "name": "Staff",
+     "type": "weapon",
+     "system": {
+      "slug": "staff",
+      "traits": {
+       "value": [
+        "monk",
+        "two-hand-d8"
+       ]
+      },
+      "baseItem": "staff",
+      "category": "simple",
+      "group": "club",
+      "range": null,
+      "usage": {
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "held",
+       "handsHeld": 1
+      }
+     }
+    },
+    {
+     "_id": "eyFu9nGn0geR2sZN",
+     "name": "Torch",
+     "type": "equipment",
+     "system": {
+      "slug": "torch",
+      "traits": {
+       "value": []
+      },
+      "rules": [
+       {
+        "key": "Strike",
+        "category": "simple",
+        "predicate": [
+         {
+          "not": "lit-torch"
+         }
+        ]
+       },
+       {
+        "key": "Strike",
+        "category": "simple",
+        "predicate": [
+         "lit-torch"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "pack": "iconics",
+   "name": "Sajan (Level 1)",
+   "type": "character",
+   "system": {
+    "traits": {
+     "value": []
+    }
+   },
+   "items": [
+    {
+     "_id": "1ABc5nAcexuV8DCI",
+     "name": "Powerful Fist",
+     "type": "feat",
+     "system": {
+      "slug": "powerful-fist",
+      "traits": {
+       "value": [
+        "monk"
+       ]
+      },
+      "rules": [
+       {
+        "key": "Strike"
+       }
+      ]
+     }
+    },
+    {
+     "_id": "VcItPdnnEntvQK3p",
+     "name": "Torch",
+     "type": "equipment",
+     "system": {
+      "slug": "torch",
+      "traits": {
+       "value": []
+      },
+      "rules": [
+       {
+        "key": "Strike",
+        "category": "simple",
+        "predicate": [
+         {
+          "not": "lit-torch"
+         }
+        ]
+       },
+       {
+        "key": "Strike",
+        "category": "simple",
+        "predicate": [
+         "lit-torch"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "_id": "YAdxTnVETMHBhKdm",
+     "name": "Dart",
+     "type": "weapon",
+     "system": {
+      "slug": "dart",
+      "traits": {
+       "value": [
+        "agile",
+        "thrown"
+       ]
+      },
+      "baseItem": "dart",
+      "category": "simple",
+      "group": "dart",
+      "range": 20,
+      "usage": {
+       "canBeAmmo": true,
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    },
+    {
+     "_id": "rgE2P6EPyY3gClzl",
+     "name": "Temple Sword",
+     "type": "weapon",
+     "system": {
+      "slug": "temple-sword",
+      "traits": {
+       "value": [
+        "monk",
+        "trip"
+       ]
+      },
+      "baseItem": "temple-sword",
+      "category": "martial",
+      "group": "sword",
+      "range": null,
+      "usage": {
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "held",
+       "handsHeld": 1
+      }
+     }
+    },
+    {
+     "_id": "vC7nYruJIpRQtChu",
+     "name": "Bottled Lightning (Lesser)",
+     "type": "weapon",
+     "system": {
+      "slug": "bottled-lightning-lesser",
+      "traits": {
+       "value": [
+        "alchemical",
+        "bomb",
+        "consumable",
+        "electricity",
+        "splash"
+       ]
+      },
+      "baseItem": "alchemical-bomb",
+      "category": "martial",
+      "group": "bomb",
+      "range": 20,
+      "usage": {
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "pack": "iconics",
+   "name": "Valeros (Level 1)",
+   "type": "character",
+   "system": {
+    "traits": {
+     "value": []
+    }
+   },
+   "items": [
+    {
+     "_id": "690zwUIANvMuLRm2",
+     "name": "Torch",
+     "type": "equipment",
+     "system": {
+      "slug": "torch",
+      "traits": {
+       "value": []
+      },
+      "rules": [
+       {
+        "key": "Strike",
+        "category": "simple",
+        "predicate": [
+         {
+          "not": "lit-torch"
+         }
+        ]
+       },
+       {
+        "key": "Strike",
+        "category": "simple",
+        "predicate": [
+         "lit-torch"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "_id": "6g5Ns7s8itnMdlmj",
+     "name": "Longsword",
+     "type": "weapon",
+     "system": {
+      "slug": "longsword",
+      "traits": {
+       "value": [
+        "versatile-p"
+       ]
+      },
+      "baseItem": "longsword",
+      "category": "martial",
+      "group": "sword",
+      "range": null,
+      "usage": {
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    },
+    {
+     "_id": "RrJgs7U2pSFpzhH3",
+     "name": "Wooden Shield",
+     "type": "shield",
+     "system": {
+      "slug": "wooden-shield",
+      "traits": {
+       "value": []
+      }
+     }
+    },
+    {
+     "_id": "mjuNtnwad5GF4188",
+     "name": "Shortbow",
+     "type": "weapon",
+     "system": {
+      "slug": "shortbow",
+      "traits": {
+       "value": [
+        "deadly-d10"
+       ]
+      },
+      "baseItem": "shortbow",
+      "category": "martial",
+      "group": "bow",
+      "range": 60,
+      "usage": {
+       "value": "held-in-one-plus-hands"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "pack": "iconics",
+   "name": "Kyra (Level 1)",
+   "type": "character",
+   "system": {
+    "traits": {
+     "value": []
+    }
+   },
+   "items": [
+    {
+     "_id": "0TXJWbO7cDqfagp5",
+     "name": "Scimitar",
+     "type": "weapon",
+     "system": {
+      "slug": "scimitar",
+      "traits": {
+       "value": [
+        "forceful",
+        "sweep"
+       ]
+      },
+      "baseItem": "scimitar",
+      "category": "martial",
+      "group": "sword",
+      "range": null,
+      "usage": {
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    },
+    {
+     "_id": "G1Go2Ct2dBLXxgEJ",
+     "name": "Sling",
+     "type": "weapon",
+     "system": {
+      "slug": "sling",
+      "traits": {
+       "value": [
+        "propulsive"
+       ]
+      },
+      "baseItem": "sling",
+      "category": "simple",
+      "group": "sling",
+      "range": 50,
+      "usage": {
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    },
+    {
+     "_id": "ISf9pn2A7nVEgMZU",
+     "name": "Torch",
+     "type": "equipment",
+     "system": {
+      "slug": "torch",
+      "traits": {
+       "value": []
+      },
+      "rules": [
+       {
+        "key": "Strike",
+        "category": "simple",
+        "predicate": [
+         {
+          "not": "lit-torch"
+         }
+        ]
+       },
+       {
+        "key": "Strike",
+        "category": "simple",
+        "predicate": [
+         "lit-torch"
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "_id": "eK3xwAsbafQQd2h0",
+     "name": "Deity (Sarenrae)",
+     "type": "feat",
+     "system": {
+      "slug": "deity",
+      "traits": {
+       "value": [
+        "cleric"
+       ]
+      },
+      "rules": [
+       {
+        "key": "Strike",
+        "predicate": [
+         "deity:primary:favored-weapon:fist"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "pack": "pathfinder-monster-core",
+   "name": "Wolf",
+   "type": "npc",
+   "system": {
+    "traits": {
+     "value": [
+      "animal"
+     ]
+    }
+   },
+   "items": [
+    {
+     "_id": "NX0owCPUZbsVJ4az",
+     "name": "Jaws",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "unarmed"
+       ]
+      },
+      "range": null
+     }
+    }
+   ]
+  },
+  {
+   "pack": "pathfinder-monster-core",
+   "name": "Goblin Warrior",
+   "type": "npc",
+   "system": {
+    "traits": {
+     "value": [
+      "goblin",
+      "humanoid"
+     ]
+    }
+   },
+   "items": [
+    {
+     "_id": "4EXgRMqNIRLXxB1c",
+     "name": "Shortbow",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "deadly-d10",
+        "reload-0"
+       ]
+      },
+      "range": {
+       "increment": 60,
+       "max": null
+      }
+     },
+     "flags": {
+      "pf2e": {
+       "linkedWeapon": "IJpCpIMcnl9ZLZlp"
+      }
+     }
+    },
+    {
+     "_id": "CnmgzGmi2Avq67QA",
+     "name": "Dogslicer",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "agile",
+        "backstabber",
+        "finesse"
+       ]
+      },
+      "range": null
+     },
+     "flags": {
+      "pf2e": {
+       "linkedWeapon": "mMD4kftdZOuc9fDs"
+      }
+     }
+    },
+    {
+     "_id": "IJpCpIMcnl9ZLZlp",
+     "name": "Shortbow",
+     "type": "weapon",
+     "system": {
+      "slug": "shortbow",
+      "traits": {
+       "value": [
+        "deadly-d10"
+       ]
+      },
+      "baseItem": "shortbow",
+      "category": "martial",
+      "group": "bow",
+      "range": 60,
+      "usage": {
+       "value": "held-in-one-plus-hands"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    },
+    {
+     "_id": "mMD4kftdZOuc9fDs",
+     "name": "Dogslicer",
+     "type": "weapon",
+     "system": {
+      "slug": "dogslicer",
+      "traits": {
+       "value": [
+        "agile",
+        "backstabber",
+        "finesse",
+        "goblin"
+       ]
+      },
+      "baseItem": "dogslicer",
+      "category": "martial",
+      "group": "sword",
+      "range": null,
+      "usage": {
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "held",
+       "handsHeld": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "pack": "pathfinder-monster-core",
+   "name": "Werewolf",
+   "type": "npc",
+   "system": {
+    "traits": {
+     "value": [
+      "beast",
+      "human",
+      "humanoid",
+      "werecreature"
+     ]
+    }
+   },
+   "items": [
+    {
+     "_id": "3OZN5cIqwj9fzI2a",
+     "name": "Composite Shortbow",
+     "type": "weapon",
+     "system": {
+      "slug": "composite-shortbow",
+      "traits": {
+       "value": [
+        "deadly-d10",
+        "propulsive"
+       ]
+      },
+      "baseItem": "composite-shortbow",
+      "category": "martial",
+      "group": "bow",
+      "range": 60,
+      "usage": {
+       "value": "held-in-one-plus-hands"
+      },
+      "equipped": {
+       "carryType": "held",
+       "handsHeld": 1
+      }
+     }
+    },
+    {
+     "_id": "Imio5DQk9gfplk5I",
+     "name": "Composite Shortbow",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "deadly-d10",
+        "reload-0"
+       ]
+      },
+      "range": {
+       "increment": 60,
+       "max": null
+      }
+     },
+     "flags": {
+      "pf2e": {
+       "linkedWeapon": "3OZN5cIqwj9fzI2a"
+      }
+     }
+    },
+    {
+     "_id": "oXq7JKUPh72N7tPy",
+     "name": "Change Shape",
+     "type": "action",
+     "system": {
+      "slug": "werecreature-change-shape",
+      "traits": {
+       "value": [
+        "concentrate",
+        "polymorph",
+        "primal"
+       ]
+      },
+      "rules": [
+       {
+        "key": "Strike",
+        "slug": "fist",
+        "label": "PF2E.Strike.Fist.Label",
+        "predicate": [
+         "change-shape:humanoid"
+        ]
+       },
+       {
+        "key": "Strike",
+        "slug": "claw",
+        "label": "PF2E.BattleForm.Attack.Claw",
+        "predicate": [
+         {
+          "not": "change-shape:humanoid"
+         }
+        ]
+       },
+       {
+        "key": "Strike",
+        "slug": "jaws",
+        "label": "PF2E.BattleForm.Attack.Jaws",
+        "predicate": [
+         {
+          "not": "change-shape:humanoid"
+         }
+        ]
+       }
+      ]
+     }
+    },
+    {
+     "_id": "rqZjeNTFl3EJ0w3K",
+     "name": "Battle Axe",
+     "type": "weapon",
+     "system": {
+      "slug": "battle-axe",
+      "traits": {
+       "value": [
+        "sweep"
+       ]
+      },
+      "baseItem": "battle-axe",
+      "category": "martial",
+      "group": "axe",
+      "range": null,
+      "usage": {
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "held",
+       "handsHeld": 1
+      }
+     }
+    },
+    {
+     "_id": "uFWe6jAjZ0J95ox9",
+     "name": "Battle Axe",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "sweep"
+       ]
+      },
+      "range": null
+     },
+     "flags": {
+      "pf2e": {
+       "linkedWeapon": "rqZjeNTFl3EJ0w3K"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "pack": "pathfinder-monster-core",
+   "name": "Skeleton Guard",
+   "type": "npc",
+   "system": {
+    "traits": {
+     "value": [
+      "mindless",
+      "skeleton",
+      "undead",
+      "unholy"
+     ]
+    }
+   },
+   "items": [
+    {
+     "_id": "7ODNVUAaNraSivsT",
+     "name": "Shortbow",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "deadly-d10",
+        "reload-0"
+       ]
+      },
+      "range": {
+       "increment": 60,
+       "max": null
+      }
+     },
+     "flags": {
+      "pf2e": {
+       "linkedWeapon": "hTTposL17d8Wx1Gf"
+      }
+     }
+    },
+    {
+     "_id": "EzSKWtWM2tSTtZwA",
+     "name": "Claw",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "agile",
+        "finesse",
+        "unarmed"
+       ]
+      },
+      "range": null
+     }
+    },
+    {
+     "_id": "hTTposL17d8Wx1Gf",
+     "name": "Shortbow",
+     "type": "weapon",
+     "system": {
+      "slug": "shortbow",
+      "traits": {
+       "value": [
+        "deadly-d10"
+       ]
+      },
+      "baseItem": "shortbow",
+      "category": "martial",
+      "group": "bow",
+      "range": 60,
+      "usage": {
+       "value": "held-in-one-plus-hands"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    },
+    {
+     "_id": "jL9PDQ27Dz6UAMOH",
+     "name": "Scimitar",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "forceful",
+        "sweep"
+       ]
+      },
+      "range": null
+     },
+     "flags": {
+      "pf2e": {
+       "linkedWeapon": "lvEBxcOGsiz69ynp"
+      }
+     }
+    },
+    {
+     "_id": "lvEBxcOGsiz69ynp",
+     "name": "Scimitar",
+     "type": "weapon",
+     "system": {
+      "slug": "scimitar",
+      "traits": {
+       "value": [
+        "forceful",
+        "sweep"
+       ]
+      },
+      "baseItem": "scimitar",
+      "category": "martial",
+      "group": "sword",
+      "range": null,
+      "usage": {
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "held",
+       "handsHeld": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "pack": "pathfinder-monster-core",
+   "name": "Ghost Commoner",
+   "type": "npc",
+   "system": {
+    "traits": {
+     "value": [
+      "ghost",
+      "incorporeal",
+      "spirit",
+      "undead",
+      "unholy"
+     ]
+    }
+   },
+   "items": [
+    {
+     "_id": "nWtiD4ASp2FFsobD",
+     "name": "Ghostly Hand",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "agile",
+        "finesse",
+        "magical"
+       ]
+      },
+      "range": null
+     }
+    }
+   ]
+  },
+  {
+   "pack": "pathfinder-monster-core",
+   "name": "Will-o'-Wisp",
+   "type": "npc",
+   "system": {
+    "traits": {
+     "value": [
+      "aberration",
+      "air"
+     ]
+    }
+   },
+   "items": [
+    {
+     "_id": "2rAKighB6Ywhk5s3",
+     "name": "Shock",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "electricity",
+        "magical"
+       ]
+      },
+      "range": null
+     }
+    }
+   ]
+  },
+  {
+   "pack": "pathfinder-monster-core",
+   "name": "Living Landslide",
+   "type": "npc",
+   "system": {
+    "traits": {
+     "value": [
+      "earth",
+      "elemental"
+     ]
+    }
+   },
+   "items": [
+    {
+     "_id": "oWIxJUR2edElUUod",
+     "name": "Fist",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "reach-10",
+        "unarmed"
+       ]
+      },
+      "range": null
+     }
+    }
+   ]
+  },
+  {
+   "pack": "pathfinder-monster-core",
+   "name": "Frost Giant",
+   "type": "npc",
+   "system": {
+    "traits": {
+     "value": [
+      "cold",
+      "giant",
+      "humanoid"
+     ]
+    }
+   },
+   "items": [
+    {
+     "_id": "3GqX6rg7gxLsmuvd",
+     "name": "Icicle",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "cold",
+        "primal"
+       ]
+      },
+      "range": {
+       "increment": null,
+       "max": 120
+      }
+     }
+    },
+    {
+     "_id": "3VDIY4vCKlW0qvFl",
+     "name": "Fist",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "agile",
+        "reach-10",
+        "unarmed"
+       ]
+      },
+      "range": null
+     }
+    },
+    {
+     "_id": "crdKpfEf0xqRNZES",
+     "name": "Greataxe",
+     "type": "weapon",
+     "system": {
+      "slug": "greataxe",
+      "traits": {
+       "value": [
+        "sweep"
+       ]
+      },
+      "baseItem": "greataxe",
+      "category": "martial",
+      "group": "axe",
+      "range": null,
+      "usage": {
+       "value": "held-in-two-hands"
+      },
+      "equipped": {
+       "carryType": "held",
+       "handsHeld": 2
+      }
+     }
+    },
+    {
+     "_id": "eqCGFR9UmHOuUpMI",
+     "name": "Greataxe",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "magical",
+        "reach-10",
+        "sweep"
+       ]
+      },
+      "range": null
+     },
+     "flags": {
+      "pf2e": {
+       "linkedWeapon": "crdKpfEf0xqRNZES"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "pack": "pathfinder-monster-core",
+   "name": "Horned Dragon (Young)",
+   "type": "npc",
+   "system": {
+    "traits": {
+     "value": [
+      "amphibious",
+      "dragon",
+      "primal"
+     ]
+    }
+   },
+   "items": [
+    {
+     "_id": "BWkGmIVrerzvJg6A",
+     "name": "Tail",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "magical",
+        "reach-15"
+       ]
+      },
+      "range": null
+     }
+    },
+    {
+     "_id": "s6adAtDXbmqHceWK",
+     "name": "Jaws",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "magical",
+        "poison",
+        "reach-10",
+        "unarmed"
+       ]
+      },
+      "range": null
+     }
+    },
+    {
+     "_id": "zLSUNYt5ukMkU9zC",
+     "name": "Claw",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "agile",
+        "magical",
+        "unarmed"
+       ]
+      },
+      "range": null
+     }
+    },
+    {
+     "_id": "zgg5I2ssn7V4bFRq",
+     "name": "Horn",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "magical",
+        "reach-10",
+        "unarmed"
+       ]
+      },
+      "range": null
+     }
+    }
+   ]
+  },
+  {
+   "pack": "pathfinder-npc-core",
+   "name": "Guard",
+   "type": "npc",
+   "system": {
+    "traits": {
+     "value": [
+      "human",
+      "humanoid"
+     ]
+    }
+   },
+   "items": [
+    {
+     "_id": "G5iBcxxzOecJApLi",
+     "name": "Crossbow",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "reload-1"
+       ]
+      },
+      "range": {
+       "increment": 120,
+       "max": null
+      }
+     },
+     "flags": {
+      "pf2e": {
+       "linkedWeapon": "lP5zMAGrvkhhfig2"
+      }
+     }
+    },
+    {
+     "_id": "UWagoDkGXzULZ0i4",
+     "name": "Sap",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "agile",
+        "nonlethal"
+       ]
+      },
+      "range": null
+     },
+     "flags": {
+      "pf2e": {
+       "linkedWeapon": "tWgRQucN54SKcyMB"
+      }
+     }
+    },
+    {
+     "_id": "hhHz8e6TMo9bnJpk",
+     "name": "Dagger",
+     "type": "weapon",
+     "system": {
+      "slug": "dagger",
+      "traits": {
+       "value": [
+        "agile",
+        "finesse",
+        "thrown-10",
+        "versatile-s"
+       ]
+      },
+      "baseItem": "dagger",
+      "category": "simple",
+      "group": "knife",
+      "range": null,
+      "usage": {
+       "canBeAmmo": false,
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    },
+    {
+     "_id": "i6RGiBt0UOTBg3go",
+     "name": "Fist",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "agile",
+        "nonlethal",
+        "unarmed"
+       ]
+      },
+      "range": null
+     }
+    },
+    {
+     "_id": "lP5zMAGrvkhhfig2",
+     "name": "Crossbow",
+     "type": "weapon",
+     "system": {
+      "slug": "crossbow",
+      "traits": {
+       "value": []
+      },
+      "baseItem": "crossbow",
+      "category": "simple",
+      "group": "crossbow",
+      "range": 120,
+      "usage": {
+       "value": "held-in-two-hands"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    },
+    {
+     "_id": "tWgRQucN54SKcyMB",
+     "name": "Sap",
+     "type": "weapon",
+     "system": {
+      "slug": "sap",
+      "traits": {
+       "value": [
+        "agile",
+        "nonlethal"
+       ]
+      },
+      "baseItem": "sap",
+      "category": "martial",
+      "group": "club",
+      "range": null,
+      "usage": {
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    }
+   ]
+  },
+  {
+   "pack": "pathfinder-npc-core",
+   "name": "Commoner",
+   "type": "npc",
+   "system": {
+    "traits": {
+     "value": [
+      "human",
+      "humanoid"
+     ]
+    }
+   },
+   "items": [
+    {
+     "_id": "Q9h6X4WFBsWo4KlV",
+     "name": "Rock",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "thrown-10"
+       ]
+      },
+      "range": null
+     }
+    },
+    {
+     "_id": "UZlHtMydIq06OfJW",
+     "name": "Sickle",
+     "type": "weapon",
+     "system": {
+      "slug": "sickle",
+      "traits": {
+       "value": [
+        "agile",
+        "finesse",
+        "trip"
+       ]
+      },
+      "baseItem": "sickle",
+      "category": "simple",
+      "group": "knife",
+      "range": null,
+      "usage": {
+       "value": "held-in-one-hand"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    },
+    {
+     "_id": "n3jCGW9WDHnhi4Ky",
+     "name": "Fist",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "agile",
+        "nonlethal",
+        "unarmed"
+       ]
+      },
+      "range": null
+     }
+    },
+    {
+     "_id": "o8GJ3AVTDFtS1dFG",
+     "name": "Sickle",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "agile",
+        "trip"
+       ]
+      },
+      "range": null
+     },
+     "flags": {
+      "pf2e": {
+       "linkedWeapon": "UZlHtMydIq06OfJW"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "pack": "pathfinder-npc-core",
+   "name": "Martial Student",
+   "type": "npc",
+   "system": {
+    "traits": {
+     "value": [
+      "human",
+      "humanoid"
+     ]
+    }
+   },
+   "items": [
+    {
+     "_id": "JHCTJekhRGBdqeOj",
+     "name": "Fist",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "agile",
+        "nonlethal",
+        "unarmed"
+       ]
+      },
+      "range": null
+     }
+    }
+   ]
+  },
+  {
+   "pack": "pathfinder-npc-core",
+   "name": "Mixed Martial Artist",
+   "type": "npc",
+   "system": {
+    "traits": {
+     "value": [
+      "human",
+      "humanoid"
+     ]
+    }
+   },
+   "items": [
+    {
+     "_id": "D7smmciyWo1lXrqP",
+     "name": "Fist",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "agile",
+        "magical",
+        "nonlethal",
+        "unarmed"
+       ]
+      },
+      "range": null
+     }
+    },
+    {
+     "_id": "IIdMv89OlCFj0uQ3",
+     "name": "Handwraps of Mighty Blows",
+     "type": "weapon",
+     "system": {
+      "slug": "handwraps-of-mighty-blows",
+      "traits": {
+       "value": [
+        "invested",
+        "magical"
+       ]
+      },
+      "baseItem": null,
+      "category": "unarmed",
+      "group": "brawling",
+      "range": null,
+      "usage": {
+       "value": "worngloves"
+      },
+      "equipped": {
+       "carryType": "worn",
+       "handsHeld": 0
+      }
+     }
+    },
+    {
+     "_id": "wOQjx80hxdIebHPz",
+     "name": "Stance Shift",
+     "type": "action",
+     "system": {
+      "slug": "stance-shift",
+      "traits": {
+       "value": [
+        "stance"
+       ]
+      },
+      "rules": [
+       {
+        "key": "Strike",
+        "label": "PF2E.NPCAbility.MixedMartialArtist.StanceShift.CrossElbow",
+        "category": "unarmed",
+        "predicate": [
+         "stance-shift:elbow-knockout-stance"
+        ]
+       },
+       {
+        "key": "Strike",
+        "label": "PF2E.NPCAbility.MixedMartialArtist.StanceShift.GrapplingLimb",
+        "category": "unarmed",
+        "predicate": [
+         "stance-shift:secure-grapple-stance"
+        ]
+       },
+       {
+        "key": "Strike",
+        "label": "PF2E.NPCAbility.MixedMartialArtist.StanceShift.ThrashingFist",
+        "category": "unarmed",
+        "predicate": [
+         "stance-shift:thrashing-barrage-stance"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "pack": "hazards",
+   "name": "Scythe Blades",
+   "type": "hazard",
+   "system": {
+    "traits": {
+     "value": [
+      "mechanical",
+      "trap"
+     ]
+    }
+   },
+   "items": [
+    {
+     "_id": "oaNkRH35bkjdSm6P",
+     "name": "Scythe",
+     "type": "melee",
+     "system": {
+      "slug": null,
+      "traits": {
+       "value": [
+        "deadly-d12"
+       ]
+      },
+      "range": null
+     }
+    }
+   ]
+  },
+  {
+   "pack": "vehicles",
+   "name": "Cart",
+   "type": "vehicle",
+   "system": {
+    "traits": {
+     "value": []
+    }
+   },
+   "items": []
+  }
+ ]
+}
