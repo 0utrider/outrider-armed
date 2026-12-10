@@ -1,0 +1,53 @@
+<div class="om-armed-set-root">
+  <header class="om-armed-set-top">
+    <img class="om-armed-set-logo" src="{{icon}}" alt="">
+    <input type="search" class="om-armed-set-search" value="{{query}}" placeholder="{{localize "ARMED.Settings.Search"}}" aria-label="{{localize "ARMED.Settings.Search"}}" autocomplete="off" spellcheck="false">
+    <p class="om-armed-set-note">{{note}}</p>
+  </header>
+  <div class="om-armed-set-body">
+    <nav class="om-armed-set-nav">
+      {{#each tabs}}
+      <button type="button" class="om-armed-set-tab {{#if active}}active{{/if}}" data-action="pickTab" data-tab="{{id}}"><i class="{{icon}}"></i> {{label}}</button>
+      {{/each}}
+    </nav>
+    <div class="om-armed-set-panels">
+      {{#each tabs}}
+      <section class="om-armed-set-panel {{#if active}}active{{/if}}" data-panel="{{id}}">
+        <header class="om-armed-set-panel-head"><h3>{{label}}</h3></header>
+        {{#if note}}<p class="om-armed-set-panel-note">{{note}}</p>{{/if}}
+        {{#each rows}}
+        <div class="om-armed-set-row" data-row="{{key}}">
+          <div class="om-armed-set-text">
+            <strong>{{#if dot}}<span class="om-armed-dot" data-row="{{dot}}"></span>{{/if}}{{label}}</strong>
+            <p>{{hint}}</p>
+          </div>
+          <div class="om-armed-set-controls">
+            {{#if isSwitch}}
+            <label class="om-armed-set-toggle"><input type="checkbox" name="{{key}}" {{#if checked}}checked{{/if}}><span class="om-armed-set-slider"></span></label>
+            {{/if}}
+            {{#each columns}}
+            <label class="om-armed-set-column">
+              <span>{{label}}</span>
+              <select name="{{name}}">
+                {{#each options}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+              </select>
+            </label>
+            {{/each}}
+            <button type="button" class="om-armed-set-reset-field" data-action="reset" data-key="{{key}}" data-tooltip="ARMED.Settings.ResetField" aria-label="{{localize "ARMED.Settings.ResetField"}}"><i class="fa-solid fa-rotate-left"></i></button>
+          </div>
+        </div>
+        {{/each}}
+      </section>
+      {{/each}}
+    </div>
+  </div>
+  <footer class="om-armed-set-footer">
+    <div class="om-armed-set-links">
+      <button type="button" class="om-armed-set-link" data-action="openOutpost" data-tooltip="ARMED.Settings.OutpostHint"><img src="{{outpostIcon}}" alt=""> {{localize "ARMED.Settings.Outpost"}}</button>
+    </div>
+    <div class="om-armed-set-actions">
+      <button type="button" data-action="resetAll" data-tooltip="ARMED.Settings.ResetAllHint"><i class="fa-solid fa-arrow-rotate-left"></i> {{localize "ARMED.Settings.ResetAll"}}</button>
+      <button type="submit" class="bright"><i class="fa-solid fa-floppy-disk"></i> {{localize "ARMED.Settings.Save"}}</button>
+    </div>
+  </footer>
+</div>

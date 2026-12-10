@@ -76,7 +76,14 @@ function wanted(actor) {
   return out;
 }
 
-export const imagePath = (icon) => `modules/${PACKAGE_ID}/icons/${iconKey(icon)}.svg`;
+/** Icons with their own SF2e art. */
+const SF2E_ART = new Set(["melee-ready", "ranged-ready", "ranged-armed"]);
+
+export const imagePath = (icon) => {
+  const key = iconKey(icon);
+  const suffix = game.system.id === "sf2e" && SF2E_ART.has(key) ? "-sf2e" : "";
+  return `modules/${PACKAGE_ID}/icons/${key}${suffix}.svg`;
+};
 
 function effectSource(slug, { icon, show }) {
   return {

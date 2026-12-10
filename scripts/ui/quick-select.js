@@ -1,5 +1,5 @@
 /** Quick select: set what the selected tokens show, one slot at a time. Changes apply at once. */
-import { CSS, I18N_ROOT } from "../constants.js";
+import { CSS, I18N_ROOT, PACKAGE_ID } from "../constants.js";
 import { iconKey, parseSlot, slotsOf, HAND_KINDS } from "../display/compose.js";
 import { explain } from "../display/explain.js";
 import { canOverride, evaluate, hide, imagePath, resetToAuto, setSlot } from "../display/sync.js";
@@ -149,7 +149,7 @@ export function addHudButton(hud, element) {
   button.type = "button";
   button.className = `control-icon ${CSS}-hud`;
   button.dataset.tooltip = `${I18N_ROOT}.Quick.Title`;
-  button.innerHTML = `<i class="fa-solid fa-shield-halved"></i>`;
+  button.innerHTML = `<img src="modules/${PACKAGE_ID}/icons/hud.svg" alt="">`;
   button.addEventListener("click", () => {
     const selected = canvas.tokens.controlled;
     openQuickSelect(selected.includes(token) ? [token, ...selected.filter((s) => s !== token)] : [token]);

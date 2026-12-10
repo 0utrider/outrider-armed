@@ -1,9 +1,5 @@
 /* Outrider's Armed & Dangerous. Class prefix `om-armed-` (literal, see scripts/constants.js). */
 
-.om-armed-matrix th {
-  text-align: left;
-}
-
 .om-armed-dot {
   display: inline-block;
   width: 0.8em;
@@ -82,4 +78,315 @@
 
 .om-armed-quick-head span {
   display: flex;
+}
+
+/* ---- Settings window ---------------------------------------------------- */
+
+.om-armed-settings {
+  --om-armed-brand: #7000d6;
+  --om-armed-brand-hover: #8f00ff;
+  --om-armed-ink: color-mix(in srgb, var(--om-armed-brand) 45%, var(--color-text-primary, #e8e2d6));
+  --om-armed-line: color-mix(in srgb, var(--om-armed-brand) 35%, transparent);
+  --om-armed-scroll: color-mix(in srgb, color-mix(in srgb, var(--om-armed-brand) 18%, var(--color-text-secondary, #9a98a4)) 55%, transparent);
+  --om-armed-scroll-hover: color-mix(in srgb, color-mix(in srgb, var(--om-armed-brand) 24%, var(--color-text-secondary, #9a98a4)) 80%, transparent);
+}
+.om-armed-settings .window-content {
+  padding: 0;
+}
+.om-armed-set-root {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.om-armed-set-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--om-armed-line);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--om-armed-brand) 28%, transparent), transparent 70%);
+}
+.om-armed-set-logo {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px var(--om-armed-brand-hover), 0 0 10px color-mix(in srgb, var(--om-armed-brand-hover) 45%, transparent);
+  flex: none;
+}
+.om-armed-set-search {
+  flex: 0 0 210px;
+  height: 30px;
+}
+.om-armed-set-search:focus {
+  border-color: var(--om-armed-brand-hover);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--om-armed-brand-hover) 50%, transparent);
+  outline: none;
+}
+.om-armed-set-note {
+  margin: 0;
+  font-size: var(--font-size-12, 12px);
+  color: var(--color-text-secondary);
+  line-height: 1.3;
+}
+.om-armed-set-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+.om-armed-set-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 0 0 170px;
+  padding: 10px 8px;
+  border-right: 1px solid var(--om-armed-line);
+}
+.om-armed-set-tab {
+  justify-content: flex-start;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  text-align: left;
+  --button-background-color: transparent;
+  --button-border-color: transparent;
+}
+.om-armed-set-tab i {
+  width: 16px;
+  text-align: center;
+  color: var(--om-armed-ink);
+}
+.om-armed-set-tab:hover {
+  --button-hover-background-color: color-mix(in srgb, var(--om-armed-brand) 25%, transparent);
+  --button-hover-border-color: color-mix(in srgb, var(--om-armed-brand) 60%, transparent);
+}
+.om-armed-set-tab.active {
+  --button-background-color: var(--om-armed-brand);
+  --button-border-color: var(--om-armed-brand-hover);
+  --button-text-color: #fff;
+  --button-hover-background-color: var(--om-armed-brand-hover);
+  --button-hover-text-color: #fff;
+  font-weight: 600;
+}
+.om-armed-set-tab.active i {
+  color: #fff;
+}
+.om-armed-set-panels {
+  flex: 1;
+  min-width: 0;
+  overflow-y: auto;
+  padding: 6px 14px 12px;
+  /* A thin, quiet scrollbar: a grey with a hint of the brand violet, well under the active tab and hover tints. */
+  scrollbar-width: thin;
+  scrollbar-color: var(--om-armed-scroll) transparent;
+}
+.om-armed-set-panels:hover {
+  scrollbar-color: var(--om-armed-scroll-hover) transparent;
+}
+.om-armed-set-panel {
+  display: none;
+}
+.om-armed-set-panel.active {
+  display: block;
+}
+.om-armed-set-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 4px 0 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--om-armed-line);
+}
+.om-armed-set-panel-head h3 {
+  margin: 0;
+  border: none;
+  font-size: var(--font-size-12, 12px);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--om-armed-ink);
+}
+.om-armed-set-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 14px;
+  align-items: center;
+  padding: 10px 2px 10px 10px;
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid color-mix(in srgb, var(--om-armed-brand) 18%, transparent);
+}
+.om-armed-set-row:hover {
+  border-left-color: color-mix(in srgb, var(--om-armed-brand) 70%, transparent);
+  background: color-mix(in srgb, var(--om-armed-brand) 7%, transparent);
+}
+.om-armed-set-text strong {
+  font-size: var(--font-size-14, 14px);
+}
+.om-armed-set-text p {
+  margin: 2px 0 0;
+  font-size: var(--font-size-12, 12px);
+  color: var(--color-text-secondary);
+}
+.om-armed-set-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.om-armed-set-controls select {
+  min-width: 160px;
+}
+
+/* On/off switch in brand purple. */
+.om-armed-set-toggle {
+  position: relative;
+  display: inline-block;
+  width: 40px;
+  height: 22px;
+  flex: none;
+}
+.om-armed-set-toggle input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+.om-armed-set-slider {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-text-secondary, #888) 35%, transparent);
+  transition: background-color 120ms;
+}
+.om-armed-set-slider::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f2ecff;
+  transition: transform 120ms;
+}
+.om-armed-set-toggle input:checked + .om-armed-set-slider {
+  background: var(--om-armed-brand);
+  box-shadow: 0 0 0 1px var(--om-armed-brand-hover);
+}
+.om-armed-set-toggle input:checked + .om-armed-set-slider::after {
+  transform: translateX(18px);
+}
+.om-armed-set-toggle input:disabled {
+  cursor: not-allowed;
+}
+.om-armed-set-toggle input:focus-visible + .om-armed-set-slider {
+  outline: 2px solid var(--om-armed-brand-hover);
+  outline-offset: 2px;
+}
+
+/* Search shows matching rows from every tab. */
+.om-armed-settings.om-armed-searching .om-armed-set-panel.has-match {
+  display: block;
+}
+.om-armed-settings.om-armed-searching .om-armed-set-panel:not(.has-match) {
+  display: none;
+}
+.om-armed-settings.om-armed-searching .om-armed-set-tab.active {
+  --button-background-color: transparent;
+  --button-text-color: var(--color-text-primary);
+  font-weight: normal;
+}
+.om-armed-set-row[hidden] {
+  display: none;
+}
+
+/* A field changed since the window opened: a 3px inset brand bar and a small "(changed)" after the label. */
+.om-armed-set-row.is-changed {
+  box-shadow: inset 3px 0 0 var(--om-armed-brand);
+}
+.om-armed-set-row.is-changed .om-armed-set-text strong::after {
+  content: " (changed)";
+  font-size: 0.8em;
+  font-style: italic;
+  font-weight: normal;
+  color: var(--om-armed-ink);
+}
+.om-armed-set-reset-field {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  min-height: 0;
+  padding: 0;
+  line-height: 1;
+}
+.om-armed-set-reset-field:disabled {
+  opacity: 0.35;
+}
+
+.om-armed-set-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--om-armed-line);
+}
+/* Links to other windows and pages at the left, Reset and Save at the right; each group wraps whole. */
+.om-armed-set-links,
+.om-armed-set-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.om-armed-set-actions {
+  margin-left: auto;
+  justify-content: flex-end;
+}
+.om-armed-set-footer button {
+  flex: none;
+  width: auto;
+  padding: 0 12px;
+}
+.om-armed-set-footer .om-armed-set-link {
+  --button-border-color: var(--om-armed-brand-hover);
+  --button-hover-background-color: color-mix(in srgb, var(--om-armed-brand) 30%, transparent);
+}
+
+.om-armed-set-footer button img {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  flex: none;
+}
+
+.om-armed-set-panel-note {
+  margin: 0 0 4px;
+  font-size: var(--font-size-12, 12px);
+  color: var(--color-text-secondary);
+}
+.om-armed-set-column {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: var(--font-size-10, 10px);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-secondary);
+}
+.om-armed-set-column select {
+  min-width: 110px;
+  height: 26px;
+  font-size: var(--font-size-12, 12px);
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+/* The Token HUD button. */
+.om-armed-hud img {
+  width: 70%;
+  height: 70%;
+  margin: auto;
+  border: none;
+  pointer-events: none;
 }

@@ -9,27 +9,28 @@
         "Name": "Show icons",
         "Hint": "Show the Armed & Dangerous icons on tokens on your screen."
       },
-      "defaults": {
-        "Name": "Defaults",
-        "Label": "Open Defaults",
-        "Hint": "Choose which states show on tokens, in and out of combat."
-      }
-    },
-    "Window": {
-      "Title": "Armed & Dangerous",
-      "Defaults": "Defaults",
-      "Hint": "Token: on the token and in the effects panel. Panel: effects panel only, when the token is selected. None: no icon.",
-      "State": "State",
-      "Reset": "Reset Defaults",
-      "Save": "Save",
+      "Title": "Outrider's Armed & Dangerous",
+      "Menu": {
+        "Name": "Outrider's Armed & Dangerous",
+        "Label": "Open Settings",
+        "Hint": "Icons, defaults and player options."
+      },
+      "Search": "Search settings",
+      "NoteGM": "Nothing is stored until you press Save.",
+      "Note": "These settings are yours alone. Nothing is stored until you press Save.",
+      "Tab": {
+        "general": "General",
+        "defaults": "Defaults"
+      },
+      "ModeHint": "Token: on the token and in the effects panel. Panel: effects panel only, when the token is selected. None: no icon.",
+      "Column": {
+        "exploration": "Exploration",
+        "combat": "Combat"
+      },
       "Mode": {
         "token": "Token",
         "panel": "Panel",
         "none": "None"
-      },
-      "Column": {
-        "exploration": "Exploration",
-        "combat": "Combat"
       },
       "Row": {
         "ready": "Readied",
@@ -37,7 +38,21 @@
         "item": "Held item",
         "armed": "Armed",
         "unarmed": "Unarmed"
-      }
+      },
+      "RowHint": {
+        "ready": "A weapon in hand, ready to attack or defend.",
+        "natural": "Jaws, claws, horns, a stinger or a ghostly touch.",
+        "item": "Something in hand that is not a weapon or shield.",
+        "armed": "Has a weapon, but sheathed, stowed or not in a usable grip.",
+        "unarmed": "No weapon and no natural attack."
+      },
+      "ResetField": "Reset to default",
+      "ResetAll": "Reset Defaults",
+      "ResetAllHint": "Put every field back to its default. Nothing is stored until Save.",
+      "Save": "Save",
+      "Saved": "Armed & Dangerous settings saved.",
+      "Outpost": "Outrider's Outpost",
+      "OutpostHint": "Open Outrider's Outpost in a new tab"
     },
     "Effect": {
       "melee-ready": "Readied: melee",
