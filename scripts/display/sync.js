@@ -4,6 +4,7 @@
  */
 import { DATA_ID, I18N_ROOT, PACKAGE_ID } from "../constants.js";
 import { adapterFor } from "../detection/index.js";
+import { TAGS } from "../detection/pf2e.js";
 import { composeIcons, fullMatrix, iconKey, revealKinds, rowOf } from "./compose.js";
 
 const ACTOR_TYPES = new Set(["character", "npc", "hazard", "familiar"]);
@@ -124,7 +125,39 @@ async function sync(actor) {
   if (want.size) await actor.createEmbeddedDocuments("Item", [...want].map(([slug, e]) => effectSource(slug, e)));
 }
 
-/** An attack roll gives the weapon away until the GM sets Auto again. */
+/** The Martial Artist tag added by an unarmed strike, as in the Effects pack. */
+const martialArtistSource = () => ({
+  type: "effect",
+  name: "Martial Artist (tag)",
+  img: "icons/svg/combat.svg",
+  system: {
+    slug: TAGS.martialArtist,
+    description: { value: "<p>Shows this creature as a brawler.</p>" },
+    tokenIcon: { show: false },
+    duration: { value: -1, unit: "unlimited" },
+  },
+  flags: { [DATA_ID]: { revealedTag: true } },
+});
+
+const hasTag = (actor, slug) => actor.items.some((i) => i.type === "effect" && i.system?.slug === slug);
+
+/** Strikes can arrive together, so one tag at a time per actor. */
+const tagging = new Set();
+
+async function tagMartialArtist(actor) {
+  if (tagging.has(actor.uuid) || hasTag(actor, TAGS.martialArtist)) return;
+  tagging.add(actor.uuid);
+  try {
+    await actor.createEmbeddedDocuments("Item", [martialArtistSource()]);
+  } finally {
+    tagging.delete(actor.uuid);
+  }
+}
+
+/**
+ * An attack roll gives the weapon away until the GM sets Auto again. An unarmed strike by a humanoid
+ * turns on the Martial Artist tag.
+ */
 async function onAttack(message) {
   if (!isWriter() || message.flags?.pf2e?.context?.type !== "attack-roll") return;
   const actor = message.actor;
@@ -135,7 +168,8 @@ async function onAttack(message) {
   data.system.traits = { ...data.system.traits, value: [...(actor.system.traits?.value ?? [])] };
   const kinds = revealKinds(adapterFor(game.system.id), data, item.toObject());
   const known = actor.flags?.[DATA_ID]?.revealed ?? [];
-  const added = kinds.filter((k) => !known.includes(k));
+  if (kinds.includes("brawler")) await tagMartialArtist(actor);
+  const added = kinds.filter((k) => k !== "brawler" && !known.includes(k));
   if (added.length) await actor.update({ [`flags.${DATA_ID}.revealed`]: [...known, ...added] });
 }
 
@@ -151,6 +185,9 @@ async function write(actors, readiness, slots) {
     const changes = { [`flags.${DATA_ID}.revealed`]: [], [`flags.${DATA_ID}.readiness`]: readiness };
     for (const [slot, value] of Object.entries(slots)) changes[`flags.${DATA_ID}.slots.${slot}`] = value;
     await actor.update(changes);
+    // A tag the GM added stays; one an attack added goes with the rest of what attacks revealed.
+    const tags = actor.items.filter((i) => i.flags?.[DATA_ID]?.revealedTag).map((i) => i.id);
+    if (tags.length) await actor.deleteEmbeddedDocuments("Item", tags);
     schedule(actor);
   }
 }
