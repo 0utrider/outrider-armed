@@ -2,7 +2,7 @@
   "_id": "armedMacroAuto01",
   "name": "Armed: Auto (selected)",
   "type": "script",
-  "img": "icons/svg/clockwork.svg",
+  "img": "modules/outrider-armed/assets/header.webp",
   "scope": "global",
   "command": "const ids = [\"outrider-armed\", \"outrider-armed-dev\"];\nconst api = ids.map((id) => game.modules.get(id)).find((m) => m?.active && m.api)?.api;\nawait api?.auto();"
 }

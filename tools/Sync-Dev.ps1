@@ -70,6 +70,8 @@ function Get-PackHash([string] $dir) {
     -join ([Security.Cryptography.SHA256]::Create().ComputeHash($bytes) | ForEach-Object { $_.ToString('x2') })
 }
 $packsSrc = Join-Path $repo 'packs'
+$node     = Join-Path $env:LOCALAPPDATA 'Programs\node24\node.exe'
+if (-not (Test-Path $node)) { $node = 'node' }
 if (Test-Path $packsSrc) {
     $packsDest = Join-Path $dest 'packs'
     $stamp     = Join-Path $dest '.packs-hash'
@@ -82,9 +84,9 @@ if (Test-Path $packsSrc) {
         if ($have) { Write-Warning 'packs changed but not copied: Foundry may hold them open. Stop Foundry, rerun with -Packs, then start it again.' }
         else { Write-Warning 'packs not tracked yet: stop Foundry and run once with -Packs to record them. This warning repeats until then.' }
     } else {
-        robocopy $packsSrc $packsDest /MIR /NJH /NJS /NP /NDL | Out-Host
-        if ($LASTEXITCODE -ge 8) { throw "robocopy failed with exit code $LASTEXITCODE" }
-        $global:LASTEXITCODE = 0
+        # Built rather than copied: images the packs point at live under the dev id here.
+        & $node (Join-Path $PSScriptRoot 'build-packs.mjs') --id $devId --dest $dest | Out-Host
+        if ($LASTEXITCODE -ne 0) { throw "building packs failed with exit code $LASTEXITCODE" }
         [IO.File]::WriteAllText($stamp, $hash + "`n", [Text.UTF8Encoding]::new($false))
         Write-Host 'packs copied: restart Foundry to load the changed compendium'
     }

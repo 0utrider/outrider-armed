@@ -25,10 +25,10 @@ for (const pack of ["outrider-armed-effects", "outrider-armed-effects-sf2e"]) {
   }
 }
 write("outrider-armed-macros", "armed-auto", {
-  _id: "armedMacroAuto01", name: "Armed: Auto (selected)", type: "script", img: "icons/svg/clockwork.svg",
+  _id: "armedMacroAuto01", name: "Armed: Auto (selected)", type: "script", img: "modules/outrider-armed/assets/header.webp",
   scope: "global", command: macro("auto"),
 });
 write("outrider-armed-macros", "armed-quick-select", {
-  _id: "armedMacroQuick1", name: "Armed: Quick select", type: "script", img: "icons/svg/combat.svg",
+  _id: "armedMacroQuick1", name: "Armed: Quick select", type: "script", img: "modules/outrider-armed/assets/quick-select.svg",
   scope: "global", command: macro("quickSelect"),
 });
