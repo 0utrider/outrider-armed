@@ -85,7 +85,7 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     };
     return {
       query: this.#query,
-      icon: `modules/${PACKAGE_ID}/assets/header.svg`,
+      icon: `modules/${PACKAGE_ID}/assets/header.webp`,
       outpostIcon: `modules/${PACKAGE_ID}/assets/outpost-128.webp`,
       note: t(game.user.isGM ? "NoteGM" : "Note"),
       tabs: SECTIONS.filter((s) => visible(s).length).map((s) => ({
