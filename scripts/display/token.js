@@ -2,9 +2,8 @@
  * Token drawing for the icon effects: no dark square behind them, no floating text when they come
  * and go, and the per-client "show icons" switch.
  */
-import { AUTO_TAG_NAME, DATA_ID, I18N_ROOT, PACKAGE_ID } from "../constants.js";
-
-const ours = (src) => String(src).includes(`modules/${PACKAGE_ID}/icons/`);
+import { AUTO_TAG_NAME, DATA_ID, I18N_ROOT } from "../constants.js";
+import { isOurIcon } from "./art.js";
 
 /** On removal the system passes only the name, so match that as well as the flag. */
 const isIconEffect = (item) =>
@@ -17,7 +16,7 @@ export function patchToken() {
   const { _drawEffect, _drawEffects, _refreshEffects, showFloatyText } = proto;
 
   proto._drawEffect = async function (src, tint) {
-    const mine = ours(src);
+    const mine = isOurIcon(src);
     if (mine && !game.settings.get(DATA_ID, "showIcons")) return;
     const icon = await _drawEffect.call(this, src, tint);
     if (icon && mine) icon.omArmed = true;

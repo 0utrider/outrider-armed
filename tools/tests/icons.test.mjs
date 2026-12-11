@@ -26,6 +26,10 @@ test("takes the view box from the size when there is none", () => {
   assert.equal(cleanSvg(`<svg width="16" height="16">${SHAPE}</svg>`).viewBox, "0 0 16 16");
 });
 
+test("ignores an outer size in other units when there is a view box", () => {
+  assert.equal(cleanSvg(wrap(SHAPE, ' width="1em" height="1em"')).ok, true);
+});
+
 test("drops handlers, styles, links and ids", () => {
   const out = cleanSvg(wrap('<path onclick="x()" style="a:b" id="i" href="http://a" d="M0 0h4"/>', ' onload="x()"'));
   assert.equal(out.body, '<path d="M0 0h4"/>');

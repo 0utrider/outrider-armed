@@ -2,7 +2,8 @@
 import { CSS, I18N_ROOT, PACKAGE_ID } from "../constants.js";
 import { iconKey, parseSlot, slotsOf, HAND_KINDS } from "../display/compose.js";
 import { explain } from "../display/explain.js";
-import { canOverride, evaluate, hide, imagePath, resetToAuto, setSlot } from "../display/sync.js";
+import { canOverride, evaluate, hide, resetToAuto, setSlot } from "../display/sync.js";
+import { iconSrc } from "../display/art.js";
 
 const t = (key, data) => game.i18n.format(`${I18N_ROOT}.Quick.${key}`, data);
 const esc = (text) => foundry.utils.escapeHTML(String(text));
@@ -66,8 +67,9 @@ export class QuickSelect extends foundry.applications.api.ApplicationV2 {
       return `<fieldset><legend>${t(`Slot.${slot}`)}</legend><div class="${CSS}-choices">${kinds}</div>${states}</fieldset>`;
     };
 
+    const sources = await Promise.all(view.icons.map((i) => iconSrc(i, { write: false })));
     const icons = view.icons
-      .map((i) => `<img src="${imagePath(i)}" alt="${esc(iconKey(i))}" data-tooltip="${esc(game.i18n.localize(`${I18N_ROOT}.Effect.${iconKey(i)}`))}">`)
+      .map((i, n) => `<img src="${esc(sources[n])}" alt="${esc(iconKey(i))}" data-tooltip="${esc(game.i18n.localize(`${I18N_ROOT}.Effect.${iconKey(i)}`))}">`)
       .join("");
     const why = explain(view.data, view.detection, view)
       .map((line) => `<li>${esc(t(`Why.${line.key}`, line.data))}</li>`)

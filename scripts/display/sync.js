@@ -5,6 +5,7 @@
 import { AUTO_TAG_NAME, DATA_ID, I18N_ROOT, PACKAGE_ID } from "../constants.js";
 import { adapterFor } from "../detection/index.js";
 import { TAGS } from "../detection/pf2e.js";
+import { iconSrc } from "./art.js";
 import { composeIcons, fullMatrix, iconKey, revealKinds, rowOf } from "./compose.js";
 
 const ACTOR_TYPES = new Set(["character", "npc", "hazard", "familiar"]);
@@ -79,20 +80,11 @@ function wanted(actor) {
   return out;
 }
 
-/** Icons with their own SF2e art. */
-const SF2E_ART = new Set(["melee-ready", "ranged-ready", "ranged-armed"]);
-
-export const imagePath = (icon) => {
-  const key = iconKey(icon);
-  const suffix = game.system.id === "sf2e" && SF2E_ART.has(key) ? "-sf2e" : "";
-  return `modules/${PACKAGE_ID}/icons/${key}${suffix}.svg`;
-};
-
-function effectSource(slug, { icon, show }) {
+function effectSource(slug, { icon, show }, img) {
   return {
     type: "effect",
     name: game.i18n.localize(`${I18N_ROOT}.Effect.${iconKey(icon)}`),
-    img: imagePath(icon),
+    img,
     system: { slug, tokenIcon: { show }, duration: { value: -1, unit: "unlimited" } },
     flags: { [DATA_ID]: { icon: iconKey(icon) } },
   };
@@ -115,14 +107,16 @@ async function sync(actor) {
       continue;
     }
     want.delete(slug);
-    const img = imagePath(entry.icon);
+    const img = await iconSrc(entry.icon);
     if (item.system.tokenIcon?.show !== entry.show || item.img !== img) {
       update.push({ _id: item.id, img, "system.tokenIcon.show": entry.show });
     }
   }
   if (remove.length) await actor.deleteEmbeddedDocuments("Item", remove);
   if (update.length) await actor.updateEmbeddedDocuments("Item", update);
-  if (want.size) await actor.createEmbeddedDocuments("Item", [...want].map(([slug, e]) => effectSource(slug, e)));
+  if (!want.size) return;
+  const made = await Promise.all([...want].map(async ([slug, e]) => effectSource(slug, e, await iconSrc(e.icon))));
+  await actor.createEmbeddedDocuments("Item", made);
 }
 
 /** The Martial Artist tag added by an unarmed strike, as in the Effects pack. */

@@ -20,7 +20,8 @@
       "Note": "These settings are yours alone. Nothing is stored until you press Save.",
       "Tab": {
         "general": "General",
-        "defaults": "Defaults"
+        "defaults": "Defaults",
+        "icons": "Icons"
       },
       "ModeHint": "Token: on the token and in the effects panel. Panel: effects panel only, when the token is selected. None: no icon.",
       "Column": {
@@ -64,6 +65,68 @@
       "hideConcealable": {
         "Name": "Hide concealable weapons",
         "Hint": "A creature whose only weapons are concealable shows no weapon icon until one is used or you reveal it."
+      },
+      "Icons": {
+        "Help": "To get an icon's SVG, open Icones, pick an icon, use its SVG copy button and paste the result below. Icon licenses differ from set to set, so check the license of the set you use.",
+        "Paste": "Paste SVG code",
+        "Url": "Image path or web address",
+        "Glyph": "Glyph",
+        "Browse": "Browse files",
+        "Source": {
+          "default": "Default",
+          "svg": "Custom SVG",
+          "image": "Custom Image"
+        },
+        "Color": {
+          "ready": "Readied color",
+          "carried": "Armed color",
+          "natural": "Natural color",
+          "unarmed": "Unarmed color",
+          "item": "Held item color"
+        },
+        "ColorHint": {
+          "ready": "Disc behind a weapon in hand. Red by default.",
+          "carried": "Disc behind a carried weapon. Yellow by default.",
+          "natural": "Disc behind natural weapons. Orange by default.",
+          "unarmed": "Disc behind the unarmed icon. Green by default.",
+          "item": "Disc behind a held item. Pink by default."
+        },
+        "Adjust": {
+          "Name": "Custom image adjustments",
+          "Hint": "One set for all custom images. Unused until a type has one.",
+          "tint": "Tint",
+          "hue": "Hue",
+          "brightness": "Brightness"
+        },
+        "Kind": {
+          "melee": "Melee",
+          "ranged": "Ranged",
+          "polearm": "Polearm",
+          "dual": "Two weapons",
+          "brawler": "Brawler",
+          "natural": "Natural weapons",
+          "unarmed": "Unarmed",
+          "item": "Held item"
+        },
+        "KindHint": {
+          "melee": "Swords, axes, clubs and other close weapons.",
+          "ranged": "Bows, guns and thrown weapons.",
+          "polearm": "Reach weapons on a shaft.",
+          "dual": "A second weapon of the same kind.",
+          "brawler": "A fighter who uses fists as weapons.",
+          "natural": "Jaws, claws and the like.",
+          "unarmed": "No weapon and no natural attack.",
+          "item": "Something in hand that is not a weapon."
+        },
+        "Error": {
+          "empty": "Nothing pasted.",
+          "tooLong": "That SVG is too long.",
+          "notSvg": "That is not complete SVG code.",
+          "element": "The SVG holds a <{detail}> element, which is not allowed.",
+          "value": "The SVG has a {detail} value that is not allowed.",
+          "extension": "The image address needs to end in an image extension such as .webp, .png or .svg.",
+          "blocked": "This image could not be loaded for tokens: check the address. Some web hosts block use from other sites, so upload the file instead."
+        }
       }
     },
     "Effect": {

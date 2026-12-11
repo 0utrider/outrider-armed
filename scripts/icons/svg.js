@@ -89,7 +89,11 @@ export function cleanSvg(input) {
       // Anything not listed (ids, classes, styles, handlers, links) is left behind.
       if (!Object.hasOwn(ATTRIBUTES, key)) continue;
       const value = (double ?? single).trim();
-      if (!ATTRIBUTES[key].test(value)) return fail("value", key);
+      if (!ATTRIBUTES[key].test(value)) {
+        // The outer size is thrown away, and is often "1em": only the view box matters.
+        if (name === "svg" && (key === "width" || key === "height")) continue;
+        return fail("value", key);
+      }
       attributes[key] = value;
     }
 

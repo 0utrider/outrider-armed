@@ -88,6 +88,19 @@ Drag these from the Effects pack onto an actor:
 | Show hidden icons on hover | On |
 | Players can override (their own tokens) | Off |
 
+### Icons
+
+The GM's **Icons** tab changes how the icons look for everyone in the world:
+
+- **Colors** for the five discs.
+- **Art** for each type: the default, a pasted SVG on the colored disc (for example from
+  [Icones](https://icones.js.org/); check the license of the set you use), or your own image, shown
+  without a disc. An image serves Readied and Armed alike.
+- **Tint, hue and brightness** for custom images.
+
+A web image only works if its host allows other sites to use it; the window warns you when it does
+not. Recolored and adjusted icons are saved in the world's `outrider-armed-icons` folder.
+
 ## Credits
 
 Icons from [game-icons.net](https://game-icons.net), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/),

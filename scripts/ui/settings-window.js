@@ -4,14 +4,22 @@
  * form.
  */
 import { CSS, DATA_ID, I18N_ROOT, PACKAGE_ID } from "../constants.js";
+import { iconConfig } from "../display/art.js";
 import { COLUMNS, DEFAULT_MATRIX, MODES, ROWS, fullMatrix } from "../display/compose.js";
+import {
+  ICONES_URL, ICON_FIELDS, browseImage, defaultIcon, iconError, iconRow, readIcon, refreshIcons, setIcon, storedIcon,
+  writeIcon,
+} from "./icons-tab.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 const OUTPOST_URL = "https://0utrider.github.io/outpost/";
 const t = (key) => game.i18n.localize(`${I18N_ROOT}.Settings.${key}`);
 
-/** A switch holds one boolean setting; a states row holds one row of the display matrix. */
+/**
+ * A switch holds one boolean setting; a states row holds one row of the display matrix; an icons row
+ * (which has a type) holds one part of the icons setting.
+ */
 const SECTIONS = [
   {
     id: "general",
@@ -28,15 +36,20 @@ const SECTIONS = [
     icon: "fa-solid fa-table-cells",
     fields: ROWS.map((row) => ({ key: `display.${row}`, row, gmOnly: true })),
   },
+  {
+    id: "icons",
+    icon: "fa-solid fa-icons",
+    fields: ICON_FIELDS,
+  },
 ];
 
 const visible = (section) => section.fields.filter((f) => !f.gmOnly || game.user.isGM);
 const fields = () => SECTIONS.flatMap(visible);
 
 const stored = (f) =>
-  f.row ? fullMatrix(game.settings.get(DATA_ID, "display"))[f.row] : game.settings.get(DATA_ID, f.key);
+  f.type ? storedIcon(f, iconConfig()) : f.row ? fullMatrix(game.settings.get(DATA_ID, "display"))[f.row] : game.settings.get(DATA_ID, f.key);
 const defaultOf = (f) =>
-  f.row ? DEFAULT_MATRIX[f.row] : game.settings.settings.get(`${DATA_ID}.${f.key}`).default;
+  f.type ? defaultIcon(f) : f.row ? DEFAULT_MATRIX[f.row] : game.settings.settings.get(`${DATA_ID}.${f.key}`).default;
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
@@ -53,6 +66,8 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       reset: SettingsWindow.#onReset,
       resetAll: SettingsWindow.#onResetAll,
       openOutpost: SettingsWindow.#onOpenOutpost,
+      openIcones: SettingsWindow.#onOpenIcones,
+      browse: SettingsWindow.#onBrowse,
     },
   };
 
@@ -65,13 +80,17 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
   #base = new Map(); // key -> what the field held when it was drawn
 
   async _prepareContext() {
+    const config = iconConfig();
+    const dots = { ready: config.colors.ready, armed: config.colors.carried, ...config.colors };
     const row = (f) => {
+      if (f.type) return iconRow(f, config);
       const value = stored(f);
       return {
         key: f.key,
         label: t(f.row ? `Row.${f.row}` : `${f.key}.Name`),
         hint: t(f.row ? `RowHint.${f.row}` : `${f.key}.Hint`),
         dot: f.row ?? "",
+        dotColor: dots[f.row] ?? "",
         isSwitch: !f.row,
         checked: value === true,
         columns: f.row
@@ -95,6 +114,7 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
         note: s.id === "defaults" ? t("ModeHint") : "",
         active: s.id === this.#tab,
         rows: visible(s).map(row),
+        isIcons: s.id === "icons",
       })),
     };
   }
@@ -105,14 +125,20 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
     this.element.addEventListener(
       "wheel",
       (event) => {
-        if (!event.target.closest?.("select")) return;
+        if (!event.target.closest?.("select, input[type=range]")) return;
         event.stopImmediatePropagation();
         event.target.blur?.();
       },
       { capture: true, passive: true },
     );
     for (const name of ["input", "change"]) {
-      this.element.addEventListener(name, (event) => this.#mark(event.target.closest("[data-row]")));
+      this.element.addEventListener(name, (event) => {
+        const row = event.target.closest("[data-row]");
+        if (!row) return;
+        this.#mark(row);
+        const f = fields().find((x) => x.key === row.dataset.row);
+        if (f?.type) refreshIcons(this.element, f);
+      });
     }
   }
 
@@ -128,6 +154,7 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       this.#filter();
     });
     this.#filter();
+    refreshIcons(this.element);
   }
 
   #row(key) {
@@ -137,13 +164,15 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
   /** The value a field shows now, in the shape the setting stores. */
   #read(f) {
     const row = this.#row(f.key);
+    if (f.type) return readIcon(row, f);
     if (!f.row) return row.querySelector(`[name="${f.key}"]`).checked;
     return Object.fromEntries(COLUMNS.map((c) => [c, row.querySelector(`[name="${f.key}.${c}"]`).value]));
   }
 
   #write(f, value) {
     const row = this.#row(f.key);
-    if (!f.row) row.querySelector(`[name="${f.key}"]`).checked = value === true;
+    if (f.type) writeIcon(row, f, value);
+    else if (!f.row) row.querySelector(`[name="${f.key}"]`).checked = value === true;
     else for (const c of COLUMNS) row.querySelector(`[name="${f.key}.${c}"]`).value = value[c];
     this.#mark(row);
   }
@@ -179,12 +208,23 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static #onReset(_event, target) {
     const f = fields().find((x) => x.key === target.dataset.key);
-    if (f) this.#write(f, defaultOf(f));
+    if (!f) return;
+    this.#write(f, defaultOf(f));
+    if (f.type) refreshIcons(this.element, f);
   }
 
   /** Every field back to its default. Form only: nothing is stored until Save. */
   static #onResetAll() {
     for (const f of fields()) this.#write(f, defaultOf(f));
+    refreshIcons(this.element);
+  }
+
+  static #onOpenIcones() {
+    window.open(ICONES_URL, "_blank", "noopener,noreferrer");
+  }
+
+  static #onBrowse(_event, target) {
+    browseImage(this.element, target.dataset.kind);
   }
 
   static #onOpenOutpost() {
@@ -195,12 +235,18 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
   static async #onSubmit() {
     const changed = fields().filter((f) => !same(this.#read(f), this.#base.get(f.key)));
     if (!changed.length) return;
+    // Refuse the whole save, so what was typed stays in the form to be fixed.
+    const error = changed.map((f) => f.type && iconError(f, this.#read(f))).find(Boolean);
+    if (error) return ui.notifications.error(error);
     const matrix = fullMatrix(game.settings.get(DATA_ID, "display"));
+    const icons = iconConfig();
     for (const f of changed) {
-      if (f.row) matrix[f.row] = this.#read(f);
+      if (f.type) setIcon(icons, f, this.#read(f));
+      else if (f.row) matrix[f.row] = this.#read(f);
       else await game.settings.set(DATA_ID, f.key, this.#read(f));
     }
     if (changed.some((f) => f.row)) await game.settings.set(DATA_ID, "display", matrix);
+    if (changed.some((f) => f.type)) await game.settings.set(DATA_ID, "icons", icons);
     ui.notifications.info(t("Saved"));
     await this.render();
   }

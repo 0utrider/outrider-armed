@@ -15,15 +15,32 @@
       <section class="om-armed-set-panel {{#if active}}active{{/if}}" data-panel="{{id}}">
         <header class="om-armed-set-panel-head"><h3>{{label}}</h3></header>
         {{#if note}}<p class="om-armed-set-panel-note">{{note}}</p>{{/if}}
+        {{#if isIcons}}
+        <p class="om-armed-set-help" hidden>{{localize "ARMED.Settings.Icons.Help"}} <button type="button" class="om-armed-set-link" data-action="openIcones"><i class="fa-solid fa-arrow-up-right-from-square"></i> icones.js.org</button></p>
+        {{/if}}
         {{#each rows}}
         <div class="om-armed-set-row" data-row="{{key}}">
           <div class="om-armed-set-text">
-            <strong>{{#if dot}}<span class="om-armed-dot" data-row="{{dot}}"></span>{{/if}}{{label}}</strong>
+            <strong>{{#if dot}}<span class="om-armed-dot" data-row="{{dot}}" {{#if dotColor}}style="background: {{dotColor}}"{{/if}}></span>{{/if}}{{label}}</strong>
             <p>{{hint}}</p>
+            {{#if isIcon}}<span class="om-armed-set-preview"></span>{{/if}}
           </div>
           <div class="om-armed-set-controls">
             {{#if isSwitch}}
             <label class="om-armed-set-toggle"><input type="checkbox" name="{{key}}" {{#if checked}}checked{{/if}}><span class="om-armed-set-slider"></span></label>
+            {{/if}}
+            {{#if isColor}}
+            <input type="color" name="{{key}}" value="{{value}}" aria-label="{{label}}">
+            {{/if}}
+            {{#if isAdjust}}
+            <label class="om-armed-set-column"><span>{{localize "ARMED.Settings.Icons.Adjust.tint"}}</span><input type="color" name="adjust.tint" value="{{tint}}"></label>
+            <label class="om-armed-set-column"><span>{{localize "ARMED.Settings.Icons.Adjust.hue"}}</span><input type="range" name="adjust.hue" min="-180" max="180" step="5" value="{{hue}}"></label>
+            <label class="om-armed-set-column"><span>{{localize "ARMED.Settings.Icons.Adjust.brightness"}}</span><input type="range" name="adjust.brightness" min="0" max="2" step="0.05" value="{{brightness}}"></label>
+            {{/if}}
+            {{#if isIcon}}
+            <select name="{{key}}.source" aria-label="{{label}}">
+              {{#each sources}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+            </select>
             {{/if}}
             {{#each columns}}
             <label class="om-armed-set-column">
@@ -35,6 +52,17 @@
             {{/each}}
             <button type="button" class="om-armed-set-reset-field" data-action="reset" data-key="{{key}}" data-tooltip="ARMED.Settings.ResetField" aria-label="{{localize "ARMED.Settings.ResetField"}}"><i class="fa-solid fa-rotate-left"></i></button>
           </div>
+          {{#if isIcon}}
+          <div class="om-armed-set-art" data-source="svg">
+            <textarea name="{{key}}.svg" rows="3" spellcheck="false" placeholder="{{localize "ARMED.Settings.Icons.Paste"}}">{{svg}}</textarea>
+            <label class="om-armed-set-column"><span>{{localize "ARMED.Settings.Icons.Glyph"}}</span><input type="color" name="{{key}}.color" value="{{color}}"></label>
+          </div>
+          <div class="om-armed-set-art" data-source="image">
+            <input type="text" name="{{key}}.image" value="{{image}}" placeholder="{{localize "ARMED.Settings.Icons.Url"}}" spellcheck="false">
+            <button type="button" class="om-armed-set-browse" data-action="browse" data-kind="{{kind}}" data-tooltip="ARMED.Settings.Icons.Browse" aria-label="{{localize "ARMED.Settings.Icons.Browse"}}"><i class="fa-solid fa-file-image"></i></button>
+          </div>
+          <p class="om-armed-set-error" hidden></p>
+          {{/if}}
         </div>
         {{/each}}
       </section>

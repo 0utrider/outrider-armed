@@ -13,6 +13,7 @@ const SETTINGS = {
   playerOverride: { scope: "world", type: Boolean, default: false },
   hoverIcons: { scope: "world", type: Boolean, default: true, onChange: () => redrawTokens() },
   showIcons: { scope: "client", type: Boolean, default: true, onChange: () => redrawTokens() },
+  icons: { scope: "world", type: Object, default: {}, onChange: () => { redrawTokens(); scheduleAll(); } },
   display: { scope: "world", type: Object, default: DEFAULT_MATRIX, onChange: () => scheduleAll() },
 };
 
