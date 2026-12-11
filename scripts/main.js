@@ -4,7 +4,7 @@ import { adapterFor } from "./detection/index.js";
 import { registerSync, resetToAuto } from "./display/sync.js";
 import { onHover, patchToken } from "./display/token.js";
 import { addHudButton, openQuickSelect } from "./ui/quick-select.js";
-import { packsNeedPlacement, supported, syncModulePacks } from "./lib/outrider-mods.js";
+import { syncWorldContent } from "./content.js";
 
 Hooks.once("init", () => {
   if (prodActive()) return;
@@ -24,13 +24,7 @@ Hooks.once("ready", async () => {
     );
     return;
   }
-  if (game.user.isActiveGM && supported() && packsNeedPlacement(PACKAGE_ID)) {
-    try {
-      await syncModulePacks(PACKAGE_ID, { folderNames: [] });
-    } catch (err) {
-      console.error(`${PACKAGE_ID} | pack placement failed`, err);
-    }
-  }
+  await syncWorldContent();
   if (adapterFor(game.system.id)) {
     game.modules.get(PACKAGE_ID).api = { auto: resetToAuto, quickSelect: openQuickSelect };
     Hooks.on("renderTokenHUD", addHudButton);

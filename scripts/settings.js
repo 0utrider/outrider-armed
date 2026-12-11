@@ -13,6 +13,8 @@ const SETTINGS = {
   playerOverride: { scope: "world", type: Boolean, default: false },
   hoverIcons: { scope: "world", type: Boolean, default: true, onChange: () => redrawTokens() },
   showIcons: { scope: "client", type: Boolean, default: true, onChange: () => redrawTokens() },
+  // Module version whose packs and macros were last placed in the world.
+  syncedVersion: { scope: "world", type: String, default: "" },
   icons: { scope: "world", type: Object, default: {}, onChange: () => { redrawTokens(); scheduleAll(); } },
   display: { scope: "world", type: Object, default: DEFAULT_MATRIX, onChange: () => scheduleAll() },
 };

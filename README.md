@@ -66,7 +66,8 @@ once.
 
 <p align="center"><img src="docs/screenshots/quick-select.webp" alt="The quick select window open beside a token" width="520"></p>
 
-The **Armed & Dangerous - Macros** pack has macros for Quick select and Auto.
+Macros for Quick select and Auto are added to the **Outrider's Mods** folder in the Macros tab, and are
+also in the **Armed & Dangerous - Macros** pack.
 
 ## Tags
 
