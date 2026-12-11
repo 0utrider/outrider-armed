@@ -38,6 +38,9 @@ const INNATE = matcher(
   plasma rune glyph curse hex doom fate dream nightmare sigil energy magic eldritch arcane divine holy unholy vitality`),
 );
 
+/** Guns are guns on any creature, not only on machines. */
+const GUN = matcher(words(`pistol rifle gun carbine shotgun`));
+
 /** Weapons built into machines: can't be put away, so always Readied. */
 const TECH = matcher(
   words(`laser cannon gun guns artillery turret rifle pistol blaster launcher thrower drill saw syringe pliers injector
@@ -89,6 +92,7 @@ export function classifyName(name) {
   const weapon = WEAPON.test(n);
   if (NATURAL.test(n) && !weapon) return "natural";
   if (INNATE.test(n) && !weapon) return "innate";
+  if (GUN.test(n)) return "weapon";
   if (TECH.test(n)) return "tech";
   if (weapon) return "weapon";
   if (IMPROVISED.test(n)) return "improvised";

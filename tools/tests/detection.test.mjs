@@ -217,3 +217,11 @@ test("names: creature parts are natural even when a weapon name contains the wor
   }
   assert.equal(classifyName("Bone Shortsword"), "weapon");
 });
+
+test("names: a gun attack is a weapon without a machine trait, a laser beam is not", () => {
+  for (const name of ["Zero Pistol", "Arc Pistol", "Bigger Boom Pistol", "Machine Gun", "Injection Rifle"]) {
+    assert.equal(classifyName(name), "weapon", name);
+  }
+  assert.equal(classifyName("Laser"), "tech");
+  assert.equal(classifyName("Eye Beam"), "innate");
+});
