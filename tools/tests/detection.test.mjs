@@ -225,3 +225,16 @@ test("names: a gun attack is a weapon without a machine trait, a laser beam is n
   assert.equal(classifyName("Laser"), "tech");
   assert.equal(classifyName("Eye Beam"), "innate");
 });
+
+test("a weapon item with no range takes ranged from its attacks, unless melee or thrown", () => {
+  const item = { _id: "w", name: "Advanced Injection Rifle", type: "weapon", system: { group: "dart", range: null, equipped: { carryType: "worn" } } };
+  const strike = (name, system) => ({ _id: name + JSON.stringify(system), name, type: "melee", system });
+  const kinds = (...strikes) => detect({ type: "npc", system: { traits: { value: [] } }, items: [item, ...strikes] }).icons.map((i) => i.kind);
+  const shot = strike("Injection Rifle", { range: { increment: 100 } });
+  assert.deepEqual(kinds(shot), ["ranged"]);
+  const dagger = { ...item, name: "Dagger", system: { ...item.system, baseItem: "dagger" } };
+  const thrownDagger = strike("Dagger", { range: { increment: 10 } });
+  assert.deepEqual(detect({ type: "npc", system: { traits: { value: [] } }, items: [dagger, thrownDagger] }).icons.map((i) => i.kind), ["melee"]);
+  assert.deepEqual(kinds(shot, strike("Injection Rifle", {})), ["melee"]);
+  assert.deepEqual(kinds(strike("Injection Rifle", { range: { increment: 20 }, traits: { value: ["thrown-20"] } })), ["melee"]);
+});

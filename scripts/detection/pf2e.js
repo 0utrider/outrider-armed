@@ -40,6 +40,18 @@ function strikeIsRanged(item) {
   return (s.traits?.value ?? []).some((t) => /^(range|range-increment|volley)-/.test(t));
 }
 
+/**
+ * Some custom weapon items carry no range (the injection rifle, scrap-built guns), so they read as
+ * melee. The NPC attacks that use one settle it: all ranged, none of them thrown. Items with a base
+ * weapon are left alone, so a dagger a bandit throws stays a dagger.
+ */
+function shotByAttacks(item, strikes) {
+  if (item.system?.baseItem) return false;
+  const uses = strikes.filter((s) => s.flags?.pf2e?.linkedWeapon === item._id || matchName(s.name) === matchName(item.name));
+  const thrown = (s) => (s.system?.traits?.value ?? []).some((t) => t.startsWith("thrown"));
+  return uses.length > 0 && uses.every((s) => strikeIsRanged(s) && !thrown(s));
+}
+
 const isWeaponItem = (item) =>
   item.type === "weapon" &&
   item.system?.category !== "unarmed" &&
@@ -118,8 +130,10 @@ export function detect(actor, { hideConcealable = false, countFists = false } = 
 
   // Weapon items (characters, and NPC weapons their attacks link to).
   const weaponItems = items.filter(isWeaponItem);
+  const strikes = items.filter((i) => i.type === "melee");
   for (const item of weaponItems) {
-    const kind = weaponKind(item);
+    let kind = weaponKind(item);
+    if (kind === "melee" && shotByAttacks(item, strikes)) kind = "ranged";
     const held = item.system.equipped?.carryType === "held" && (item.system.equipped.handsHeld ?? 0) > 0;
     if (!(item.system.traits?.value ?? []).includes("concealable")) concealableOnly = false;
     add({ kind, state: weaponState(item, kind), held, inHand: held, die: dieSize(item) }, { from: "weapon", id: item._id, name: item.name });
@@ -128,7 +142,7 @@ export function detect(actor, { hideConcealable = false, countFists = false } = 
   // NPC and hazard attacks not covered by a weapon item.
   const weaponIds = new Set(weaponItems.map((i) => i._id));
   const weaponNames = new Set(weaponItems.map((i) => matchName(i.name)));
-  for (const strike of items.filter((i) => i.type === "melee")) {
+  for (const strike of strikes) {
     const linked = strike.flags?.pf2e?.linkedWeapon;
     if ((linked && weaponIds.has(linked)) || weaponNames.has(matchName(strike.name))) continue;
     const ranged = strikeIsRanged(strike);
