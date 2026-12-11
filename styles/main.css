@@ -403,8 +403,12 @@
 .om-armed-set-controls input[type="range"] {
   width: 110px;
 }
-.om-armed-set-row.is-off {
-  opacity: 0.45;
+/* Image sliders sit under their color, and only while a custom image is shown in it. */
+.om-armed-set-row[data-row^="adjust."] {
+  padding-left: 26px;
+}
+.om-armed-set-row.is-unused {
+  display: none;
 }
 .om-armed-set-preview {
   display: flex;

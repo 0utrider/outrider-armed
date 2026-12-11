@@ -5,21 +5,23 @@
  */
 import { CSS, I18N_ROOT } from "../constants.js";
 import { adjustImage, defaultSvg, shippedPath } from "../display/art.js";
-import { COLORS, KINDS, SOURCES, fullConfig, hasCustomImage, planIcon } from "../icons/custom.js";
+import { COLORS, KINDS, SOURCES, fullConfig, imageSlots, planIcon, statesOf } from "../icons/custom.js";
 import { cleanSvg } from "../icons/svg.js";
 
 export const ICONES_URL = "https://icones.js.org/";
-const WEAPON_KINDS = new Set(["melee", "ranged", "polearm", "dual", "brawler"]);
 const t = (key, data) => game.i18n.format(`${I18N_ROOT}.Settings.Icons.${key}`, data);
 
 export const ICON_FIELDS = [
-  ...Object.keys(COLORS).map((name) => ({ key: `colors.${name}`, type: "color", name, gmOnly: true })),
-  { key: "adjust", type: "adjust", gmOnly: true },
+  // Each color is followed by the image sliders that go with it.
+  ...Object.keys(COLORS).flatMap((name) => [
+    { key: `colors.${name}`, type: "color", name, gmOnly: true },
+    { key: `adjust.${name}`, type: "adjust", name, gmOnly: true },
+  ]),
   ...KINDS.map((kind) => ({ key: `types.${kind}`, type: "icon", kind, gmOnly: true })),
 ];
 
 const part = (config, f) =>
-  f.type === "color" ? config.colors[f.name] : f.type === "adjust" ? config.adjust : config.types[f.kind];
+  f.type === "color" ? config.colors[f.name] : f.type === "adjust" ? config.adjust[f.name] : config.types[f.kind];
 
 export const storedIcon = (f, config) => part(config, f);
 export const defaultIcon = (f) => part(fullConfig({}), f);
@@ -27,7 +29,7 @@ export const defaultIcon = (f) => part(fullConfig({}), f);
 /** Put one field's value into a config. */
 export function setIcon(config, f, value) {
   if (f.type === "color") config.colors[f.name] = value;
-  else if (f.type === "adjust") config.adjust = value;
+  else if (f.type === "adjust") config.adjust[f.name] = value;
   else config.types[f.kind] = value;
 }
 
@@ -39,9 +41,9 @@ export function readIcon(row, f) {
   if (f.type === "color") return input(row, f.key).value;
   if (f.type === "adjust") {
     return {
-      tint: input(row, "adjust.tint").value,
-      hue: Number(input(row, "adjust.hue").value),
-      brightness: Number(input(row, "adjust.brightness").value),
+      tint: input(row, `${f.key}.tint`).value,
+      hue: Number(input(row, `${f.key}.hue`).value),
+      brightness: Number(input(row, `${f.key}.brightness`).value),
     };
   }
   const value = Object.fromEntries(TYPE.map((p) => [p, input(row, `${f.key}.${p}`).value]));
@@ -62,7 +64,7 @@ export function iconRow(f, config) {
     return { ...base, isColor: true, value, label: t(`Color.${f.name}`), hint: t(`ColorHint.${f.name}`) };
   }
   if (f.type === "adjust") {
-    return { ...base, isAdjust: true, ...value, label: t("Adjust.Name"), hint: t("Adjust.Hint") };
+    return { ...base, isAdjust: true, ...value, label: t(`Adjust.${f.name}`), hint: t(`AdjustHint.${f.name}`) };
   }
   return {
     ...base,
@@ -124,8 +126,7 @@ async function preview(row, f, config) {
   turns.set(row, turn);
   const type = config.types[f.kind];
   const image = type.source === "image" && type.image;
-  const states = !WEAPON_KINDS.has(f.kind) ? [null] : image ? ["ready"] : ["ready", "armed"];
-  const sources = await Promise.all(states.map((state) => previewSrc({ kind: f.kind, state }, config)));
+  const sources = await Promise.all(statesOf(f.kind).map((state) => previewSrc({ kind: f.kind, state }, config)));
   const blocked = image && !(await loadable(type.image));
   if (turns.get(row) !== turn) return;
   row.querySelector(`.${CSS}-set-preview`).replaceChildren(
@@ -137,7 +138,7 @@ async function preview(row, f, config) {
   line.hidden = !error;
 }
 
-/** Show the inputs each choice needs, grey out unused sliders and redraw the previews. */
+/** Show the inputs and image sliders each choice needs, and redraw the previews. */
 export function refreshIcons(root, changed) {
   const rows = ICON_FIELDS.map((f) => [f, root.querySelector(`[data-row="${f.key}"]`)]).filter(([, row]) => row);
   if (!rows.length) return;
@@ -145,9 +146,9 @@ export function refreshIcons(root, changed) {
   for (const [f, row] of rows) setIcon(draft, f, readIcon(row, f));
   const config = fullConfig(draft);
 
-  const custom = hasCustomImage(config);
-  for (const el of root.querySelectorAll(`[data-row="adjust"] input`)) el.disabled = !custom;
-  root.querySelector(`[data-row="adjust"]`).classList.toggle("is-off", !custom);
+  const used = imageSlots(config);
+  // A class, not `hidden`: the window's search owns that.
+  for (const [f, row] of rows) if (f.type === "adjust") row.classList.toggle("is-unused", !used.has(f.name));
   root.querySelector(`.${CSS}-set-help`).hidden = !KINDS.some((k) => config.types[k].source === "svg");
 
   for (const [f, row] of rows) {

@@ -40,16 +40,30 @@ export function fullConfig(stored) {
       image: typeof type.image === "string" ? type.image.trim() : "",
     };
   }
-  const adjust = {
-    tint: hex(stored?.adjust?.tint, NO_ADJUST.tint),
-    hue: within(stored?.adjust?.hue, -180, 180, NO_ADJUST.hue),
-    brightness: within(stored?.adjust?.brightness, 0, 2, NO_ADJUST.brightness),
-  };
+  const adjust = {};
+  for (const name of Object.keys(COLORS)) {
+    const own = stored?.adjust?.[name];
+    adjust[name] = {
+      tint: hex(own?.tint, NO_ADJUST.tint),
+      hue: within(own?.hue, -180, 180, NO_ADJUST.hue),
+      brightness: within(own?.brightness, 0, 2, NO_ADJUST.brightness),
+    };
+  }
   return { colors, types, adjust };
 }
 
-/** The image sliders are greyed out until at least one type uses a custom image. */
-export const hasCustomImage = (config) => KINDS.some((k) => config.types[k].source === "image" && config.types[k].image);
+const WEAPON_KINDS = new Set(["melee", "ranged", "polearm", "dual", "brawler"]);
+
+/** The states an icon type can be in: weapons are readied or carried, the rest have none. */
+export const statesOf = (kind) => (WEAPON_KINDS.has(kind) ? ["ready", "armed"] : [null]);
+
+/** The colors that custom images are shown as, so each can have its own image sliders. */
+export const imageSlots = (config) =>
+  new Set(
+    KINDS.filter((kind) => config.types[kind].source === "image").flatMap((kind) =>
+      statesOf(kind).map((state) => colorOf({ kind, state })),
+    ),
+  );
 
 export const isAdjusted = ({ tint, hue, brightness }) =>
   tint !== NO_ADJUST.tint || hue !== NO_ADJUST.hue || brightness !== NO_ADJUST.brightness;
@@ -102,14 +116,15 @@ export function planIcon(icon, config, defaultSvg) {
   const type = config.types[icon.kind];
   const key = icon.state ? `${icon.kind}-${icon.state}` : icon.kind;
 
-  // One image serves ready and carried alike, by the GM's choice.
+  const slot = colorOf(icon);
+  // One image serves every state; each state's color has its own sliders to tell them apart.
   if (type.source === "image" && type.image) {
-    if (!isAdjusted(config.adjust)) return { use: "image", src: type.image };
-    const name = `${key}-${hashOf(JSON.stringify([type.image, config.adjust]))}.webp`;
-    return { use: "adjusted", src: type.image, adjust: config.adjust, name };
+    const adjust = config.adjust[slot];
+    if (!isAdjusted(adjust)) return { use: "image", src: type.image };
+    const name = `${key}-${hashOf(JSON.stringify([type.image, adjust]))}.webp`;
+    return { use: "adjusted", src: type.image, adjust, name };
   }
 
-  const slot = colorOf(icon);
   const disc = config.colors[slot];
   let svg = null;
   if (type.source === "svg") {

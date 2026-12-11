@@ -92,8 +92,11 @@
           "item": "Disc behind a held item. Pink by default."
         },
         "Adjust": {
-          "Name": "Custom image adjustments",
-          "Hint": "One set for all custom images. Unused until a type has one.",
+          "ready": "Readied image adjustments",
+          "carried": "Armed image adjustments",
+          "natural": "Natural image adjustments",
+          "unarmed": "Unarmed image adjustments",
+          "item": "Held item image adjustments",
           "tint": "Tint",
           "hue": "Hue",
           "brightness": "Brightness"
@@ -126,6 +129,13 @@
           "value": "The SVG has a {detail} value that is not allowed.",
           "extension": "The image address needs to end in an image extension such as .webp, .png or .svg.",
           "blocked": "This image could not be loaded for tokens: check the address. Some web hosts block use from other sites, so upload the file instead."
+        },
+        "AdjustHint": {
+          "ready": "Applied to custom images shown as Readied.",
+          "carried": "Applied to custom images shown as Armed.",
+          "natural": "Applied to a custom natural weapons image.",
+          "unarmed": "Applied to a custom unarmed image.",
+          "item": "Applied to a custom held item image."
         }
       }
     },

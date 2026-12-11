@@ -153,8 +153,8 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       this.#query = event.currentTarget.value;
       this.#filter();
     });
-    this.#filter();
     refreshIcons(this.element);
+    this.#filter();
   }
 
   #row(key) {
@@ -195,7 +195,7 @@ export class SettingsWindow extends HandlebarsApplicationMixin(ApplicationV2) {
       row.hidden = words.length > 0 && !words.every((w) => text.includes(w));
     }
     for (const panel of this.element.querySelectorAll(`.${CSS}-set-panel`)) {
-      panel.classList.toggle("has-match", !!panel.querySelector(`.${CSS}-set-row:not([hidden])`));
+      panel.classList.toggle("has-match", !!panel.querySelector(`.${CSS}-set-row:not([hidden], .is-unused)`));
     }
   }
 

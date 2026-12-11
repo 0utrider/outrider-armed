@@ -96,7 +96,8 @@ The GM's **Icons** tab changes how the icons look for everyone in the world:
 - **Art** for each type: the default, a pasted SVG on the colored disc (for example from
   [Icones](https://icones.js.org/); check the license of the set you use), or your own image, shown
   without a disc. An image serves Readied and Armed alike.
-- **Tint, hue and brightness** for custom images.
+- **Tint, hue and brightness** for custom images, set separately for each color. The sliders appear
+  under a color once a custom image is shown in it.
 
 A web image only works if its host allows other sites to use it; the window warns you when it does
 not. Recolored and adjusted icons are saved in the world's `outrider-armed-icons` folder.

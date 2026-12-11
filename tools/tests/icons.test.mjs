@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { cleanSvg, MAX_LENGTH } from "../../scripts/icons/svg.js";
-import { COLORS, KINDS, colorOf, fullConfig, hasCustomImage, planIcon, recolor } from "../../scripts/icons/custom.js";
+import { COLORS, KINDS, colorOf, fullConfig, imageSlots, planIcon, recolor } from "../../scripts/icons/custom.js";
 
 const icons = new URL("../../icons/", import.meta.url);
 const art = (name) => fs.readFileSync(new URL(`${name}.svg`, icons), "utf8");
@@ -72,13 +72,14 @@ test("fills in and limits a stored config", () => {
   const config = fullConfig({
     colors: { ready: "#0000FF", carried: "red" },
     types: { melee: { source: "nope" } },
-    adjust: { hue: 999, brightness: "x" },
+    adjust: { ready: { hue: 999, brightness: "x" } },
   });
   assert.equal(config.colors.ready, "#0000ff");
   assert.equal(config.colors.carried, COLORS.carried);
   assert.equal(config.types.melee.source, "default");
   assert.deepEqual(Object.keys(config.types), KINDS);
-  assert.deepEqual(config.adjust, { tint: "#ffffff", hue: 180, brightness: 1 });
+  assert.deepEqual(config.adjust.ready, { tint: "#ffffff", hue: 180, brightness: 1 });
+  assert.deepEqual(config.adjust.carried, { tint: "#ffffff", hue: 0, brightness: 1 });
 });
 
 test("uses the shipped file until something changes", () => {
@@ -108,15 +109,22 @@ test("falls back to the shipped art when the paste or image is missing", () => {
   }
 });
 
-test("uses one custom image for ready and carried, adjusted only if a slider moved", () => {
+test("uses one custom image for ready and carried, each with its own color's adjustments", () => {
   const types = { ranged: { source: "image", image: "worlds/w/gun.webp" } };
   const plain = fullConfig({ types, colors: { ready: "#0000ff" } });
-  assert.equal(hasCustomImage(plain), true);
-  assert.equal(hasCustomImage(fullConfig()), false);
   for (const state of ["ready", "armed"]) {
     assert.deepEqual(planIcon({ kind: "ranged", state }, plain), { use: "image", src: "worlds/w/gun.webp" });
   }
-  const tinted = planIcon({ kind: "ranged", state: "ready" }, fullConfig({ types, adjust: { hue: 90 } }));
-  assert.equal(tinted.use, "adjusted");
-  assert.match(tinted.name, /\.webp$/);
+  const config = fullConfig({ types, adjust: { ready: { hue: 90 }, carried: { hue: -90 } } });
+  const ready = planIcon({ kind: "ranged", state: "ready" }, config);
+  const armed = planIcon({ kind: "ranged", state: "armed" }, config);
+  assert.deepEqual([ready.use, ready.adjust.hue, armed.use, armed.adjust.hue], ["adjusted", 90, "adjusted", -90]);
+  assert.match(ready.name, /^ranged-ready-[0-9a-f]{8}\.webp$/);
+});
+
+test("asks for image sliders only on the colors a custom image is shown in", () => {
+  const slots = (types) => [...imageSlots(fullConfig({ types }))];
+  assert.deepEqual(slots({}), []);
+  assert.deepEqual(slots({ melee: { source: "image" } }), ["ready", "carried"]);
+  assert.deepEqual(slots({ natural: { source: "image" }, item: { source: "image" } }), ["natural", "item"]);
 });

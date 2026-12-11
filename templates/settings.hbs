@@ -33,9 +33,9 @@
             <input type="color" name="{{key}}" value="{{value}}" aria-label="{{label}}">
             {{/if}}
             {{#if isAdjust}}
-            <label class="om-armed-set-column"><span>{{localize "ARMED.Settings.Icons.Adjust.tint"}}</span><input type="color" name="adjust.tint" value="{{tint}}"></label>
-            <label class="om-armed-set-column"><span>{{localize "ARMED.Settings.Icons.Adjust.hue"}}</span><input type="range" name="adjust.hue" min="-180" max="180" step="5" value="{{hue}}"></label>
-            <label class="om-armed-set-column"><span>{{localize "ARMED.Settings.Icons.Adjust.brightness"}}</span><input type="range" name="adjust.brightness" min="0" max="2" step="0.05" value="{{brightness}}"></label>
+            <label class="om-armed-set-column"><span>{{localize "ARMED.Settings.Icons.Adjust.tint"}}</span><input type="color" name="{{key}}.tint" value="{{tint}}"></label>
+            <label class="om-armed-set-column"><span>{{localize "ARMED.Settings.Icons.Adjust.hue"}}</span><input type="range" name="{{key}}.hue" min="-180" max="180" step="5" value="{{hue}}"></label>
+            <label class="om-armed-set-column"><span>{{localize "ARMED.Settings.Icons.Adjust.brightness"}}</span><input type="range" name="{{key}}.brightness" min="0" max="2" step="0.05" value="{{brightness}}"></label>
             {{/if}}
             {{#if isIcon}}
             <select name="{{key}}.source" aria-label="{{label}}">
