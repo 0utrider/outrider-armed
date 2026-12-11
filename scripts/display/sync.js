@@ -159,7 +159,8 @@ async function tagMartialArtist(actor) {
  * turns on the Martial Artist tag.
  */
 async function onAttack(message) {
-  if (!isWriter() || message.flags?.pf2e?.context?.type !== "attack-roll") return;
+  // Each system files its message flags under its own id: pf2e or sf2e.
+  if (!isWriter() || message.flags?.[game.system.id]?.context?.type !== "attack-roll") return;
   const actor = message.actor;
   const item = message.item;
   if (!actor || !item || !ACTOR_TYPES.has(actor.type)) return;

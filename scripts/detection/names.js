@@ -66,6 +66,14 @@ export function normalizeName(name) {
     .trim();
 }
 
+/** SF2e prefixes the grade to a weapon item's name; the NPC attack that uses it usually doesn't. */
+const GRADE = /^(commercial|tactical|advanced|superior|elite|ultimate|paragon) /;
+
+/** The name an NPC attack and its weapon item share: "Advanced Laser Pistol" -> "laser pistol". */
+export function matchName(name) {
+  return normalizeName(name).replace(GRADE, "");
+}
+
 /**
  * Classify an attack name.
  * @param {string} name

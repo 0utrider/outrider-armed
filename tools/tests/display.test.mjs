@@ -79,3 +79,10 @@ test("reveal: a shield attack gives melee, and a revealed weapon takes a free ha
   const icons = composeIcons([{ kind: "ranged", state: "armed" }], { revealed: ["ranged"] });
   assert.equal(slotsOf(icons).primary.kind, "ranged");
 });
+
+test("reveal: an unlinked NPC gun attack uses the weapon of the same name", () => {
+  const pistol = weapon("Advanced Laser Pistol", { group: "projectile", range: 80 });
+  const strike = { _id: "s", name: "Laser Pistol", type: "melee", system: { range: { increment: 80 } } };
+  const npc = { type: "npc", system: { traits: { value: ["humanoid"] } }, items: [pistol, strike] };
+  assert.deepEqual(revealKinds(pf2e, npc, strike), ["ranged"]);
+});

@@ -5,7 +5,7 @@
  */
 import { DATA_ID } from "../constants.js";
 import { heldItems } from "./held.js";
-import { classifyName, normalizeName } from "./names.js";
+import { classifyName, matchName } from "./names.js";
 
 /** Icon kinds, in display order. "dual" is the crossed swords for a second weapon of the same kind. */
 export const KINDS = ["melee", "dual", "ranged", "polearm", "brawler", "natural", "unarmed", "item"];
@@ -127,10 +127,10 @@ export function detect(actor, { hideConcealable = false, countFists = false } = 
 
   // NPC and hazard attacks not covered by a weapon item.
   const weaponIds = new Set(weaponItems.map((i) => i._id));
-  const weaponNames = new Set(weaponItems.map((i) => normalizeName(i.name)));
+  const weaponNames = new Set(weaponItems.map((i) => matchName(i.name)));
   for (const strike of items.filter((i) => i.type === "melee")) {
     const linked = strike.flags?.pf2e?.linkedWeapon;
-    if ((linked && weaponIds.has(linked)) || weaponNames.has(normalizeName(strike.name))) continue;
+    if ((linked && weaponIds.has(linked)) || weaponNames.has(matchName(strike.name))) continue;
     const ranged = strikeIsRanged(strike);
     if (actor.type === "hazard") {
       add({ kind: ranged ? "ranged" : "melee", state: "ready", held: true }, { from: "hazard", name: strike.name });

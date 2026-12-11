@@ -2,7 +2,7 @@
  * Turn detection output into the icons to show. Pure functions, no Foundry globals.
  */
 import { SHIELD_ATTACKS } from "../detection/pf2e.js";
-import { classifyName } from "../detection/names.js";
+import { classifyName, matchName } from "../detection/names.js";
 
 /** Matrix rows, in the order the settings window lists them. */
 export const ROWS = ["ready", "natural", "item", "armed", "unarmed"];
@@ -130,8 +130,15 @@ export function revealKinds(adapter, actor, item) {
     // Jaws and claws are natural, which is always shown already.
     return humanoid && cls !== "natural" && cls !== "touch" ? ["brawler"] : [];
   }
+  // An NPC attack stands for a weapon item: the one PF2e links, else one of the same name (SF2e never
+  // links, and "laser pistol" alone reads as innate magic on a creature that isn't a machine).
   const linked = item.flags?.pf2e?.linkedWeapon;
-  const weapon = linked ? (actor.items ?? []).find((i) => i._id === linked) : null;
+  const weapon =
+    item.type === "melee"
+      ? (actor.items ?? []).find(
+          (i) => i.type === "weapon" && (linked ? i._id === linked : matchName(i.name) === matchName(item.name)),
+        )
+      : null;
   const probe = { type: actor.type, system: actor.system, flags: {}, items: weapon ? [item, weapon] : [item] };
   return adapter
     .detect(probe)
