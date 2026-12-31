@@ -4,7 +4,7 @@
 import { SHIELD_ATTACKS } from "../detection/pf2e.js";
 import { classifyName, matchName } from "../detection/names.js";
 
-/** Matrix rows, in the order the settings window lists them. */
+/** Matrix rows, in the order the settings list them. */
 export const ROWS = ["ready", "natural", "item", "armed", "unarmed"];
 export const COLUMNS = ["exploration", "combat"];
 /** "token": on the token and in the effects panel. "panel": panel only. "none": no effect. */

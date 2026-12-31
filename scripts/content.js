@@ -1,10 +1,10 @@
 /**
  * World content: the module's compendiums sit in the shared "Outrider's Mods" folder, and its macros
- * are also copied into world macros there (scripts/lib/outrider-mods.js, the same file in every
+ * are also copied into world macros in its own subfolder there (scripts/lib/outrider-mods.js, the same file in every
  * Outrider module). Only the active GM syncs, once per module version, and again whenever a pack or
  * macro is found out of place.
  */
-import { DATA_ID, PACKAGE_ID } from "./constants.js";
+import { DATA_ID, MACRO_FOLDER, PACKAGE_ID } from "./constants.js";
 import { macrosNeedSync, packsNeedPlacement, supported, syncModuleMacros, syncModulePacks } from "./lib/outrider-mods.js";
 
 /** The scopes a synced macro's source id can sit under: a prod install and a dev install. */
@@ -34,9 +34,9 @@ export async function syncWorldContent() {
     await alignFlags(); // before the helper looks for the macros it made
     const version = game.modules.get(PACKAGE_ID).version;
     const updated = game.settings.get(DATA_ID, "syncedVersion") !== version;
-    if (!updated && !packsNeedPlacement(PACKAGE_ID) && !macrosNeedSync(PACKAGE_ID)) return;
+    if (!updated && !packsNeedPlacement(PACKAGE_ID) && !macrosNeedSync(PACKAGE_ID, { folder: MACRO_FOLDER })) return;
     await syncModulePacks(PACKAGE_ID, { folderNames: [] });
-    await syncModuleMacros(PACKAGE_ID);
+    await syncModuleMacros(PACKAGE_ID, { folder: MACRO_FOLDER });
     await alignFlags();
     await game.settings.set(DATA_ID, "syncedVersion", version);
   } catch (err) {

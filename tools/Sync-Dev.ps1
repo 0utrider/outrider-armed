@@ -9,7 +9,7 @@
     starts at 1 when it changes; -Build sets it. manifest and download are dropped so Foundry
     never offers to replace the dev build with a release.
 
-    Left out: dotfiles, .git, src, docs, tools, node_modules, *.zip.
+    Left out: dotfiles, .git, src, docs, media, tools, node_modules, *.zip.
 
     packs\ (compendiums) are LevelDB folders that Foundry keeps open while it runs, and mirroring them
     into a live install can replace files under it and corrupt the pack. So they are copied only when
@@ -55,7 +55,7 @@ $version = "$base-dev.$Build"
 
 # Mirror runtime files. robocopy exit codes below 8 mean success.
 $null = New-Item -ItemType Directory -Force $dest
-$excludeDirs  = '.git', '.github', '.vscode', 'src', 'docs', 'tools', 'node_modules', 'packs'
+$excludeDirs  = '.git', '.github', '.vscode', 'src', 'docs', 'media', 'tools', 'node_modules', 'packs'
 $excludeFiles = '.*', '*.zip', 'module.json'
 robocopy $repo $dest /MIR /NJH /NJS /NP /NDL /XD @excludeDirs /XF @excludeFiles | Out-Host
 if ($LASTEXITCODE -ge 8) { throw "robocopy failed with exit code $LASTEXITCODE" }

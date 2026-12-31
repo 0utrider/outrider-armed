@@ -23,11 +23,11 @@ export const shippedPath = (icon) => {
 /** Filed under the prod id: a dev build and prod share the setting, so they share the files too. */
 const folder = () => `worlds/${game.world.id}/${DATA_ID}-icons`;
 
-/** True for any image this module may have put on a token. */
+/** True for any image this module may have put on a token. An image that is set but not in use is not ours. */
 export function isOurIcon(src) {
   const path = String(src);
   if (path.includes(`modules/${PACKAGE_ID}/icons/`) || path.includes(`/${DATA_ID}-icons/`)) return true;
-  return Object.values(iconConfig().types).some((type) => type.image === path);
+  return Object.values(iconConfig().types).some((type) => type.source === "image" && type.image === path);
 }
 
 const shippedText = new Map();

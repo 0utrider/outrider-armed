@@ -9,15 +9,6 @@
         "Name": "Show icons",
         "Hint": "Show the Armed & Dangerous icons on tokens on your screen."
       },
-      "Title": "Outrider's Armed & Dangerous",
-      "Menu": {
-        "Name": "Outrider's Armed & Dangerous",
-        "Label": "Open Settings",
-        "Hint": "Icons, defaults and player options."
-      },
-      "Search": "Search settings",
-      "NoteGM": "Nothing is stored until you press Save.",
-      "Note": "These settings are yours alone. Nothing is stored until you press Save.",
       "Tab": {
         "general": "General",
         "defaults": "Defaults",
@@ -47,13 +38,6 @@
         "armed": "Has a weapon, but sheathed, stowed or not in a usable grip.",
         "unarmed": "No weapon and no natural attack."
       },
-      "ResetField": "Reset to default",
-      "ResetAll": "Reset Defaults",
-      "ResetAllHint": "Put every field back to its default. Nothing is stored until Save.",
-      "Save": "Save",
-      "Saved": "Armed & Dangerous settings saved.",
-      "Outpost": "Outrider's Outpost",
-      "OutpostHint": "Open Outrider's Outpost in a new tab",
       "hoverIcons": {
         "Name": "Show hidden icons on hover",
         "Hint": "While the pointer is over a token, show the icons that are otherwise only in the effects panel, as in combat. Players can check creatures they cannot select."
@@ -67,7 +51,7 @@
         "Hint": "A creature whose only weapons are concealable shows no weapon icon until one is used or you reveal it."
       },
       "Icons": {
-        "Help": "To get an icon's SVG, open Icones, pick an icon, use its SVG copy button and paste the result below. Icon licenses differ from set to set, so check the license of the set you use.",
+        "Help": "To get an icon's SVG, pick an icon on Icones, use its SVG copy button and paste the result below. Icon licenses differ from set to set, so check the license of the set you use:",
         "Paste": "Paste SVG code",
         "Url": "Image path or web address",
         "Glyph": "Glyph",
@@ -99,7 +83,8 @@
           "item": "Held item image adjustments",
           "tint": "Tint",
           "hue": "Hue",
-          "brightness": "Brightness"
+          "brightness": "Brightness",
+          "none": "no change"
         },
         "Kind": {
           "melee": "Melee",
@@ -136,6 +121,12 @@
           "natural": "Applied to a custom natural weapons image.",
           "unarmed": "Applied to a custom unarmed image.",
           "item": "Applied to a custom held item image."
+        },
+        "Group": {
+          "colors": "Colors",
+          "types": "Icon art",
+          "adjust": "Custom image adjustments",
+          "adjustHint": "One set of sliders for each color. A row is greyed until a custom image is shown in that color."
         }
       }
     },

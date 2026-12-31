@@ -1,9 +1,9 @@
 {
   "id": "outrider-armed",
   "title": "Outrider's Armed & Dangerous",
-  "version": "1.0.1",
+  "version": "1.0.2-dev.1",
   "compatibility": {
-    "minimum": "13",
+    "minimum": "14",
     "verified": "14"
   },
   "description": "<p>Token icons that show at a glance whether a creature is armed, has natural attacks such as claws or jaws, or is fighting unarmed. Detected automatically, with a GM override per actor. Part of <a href=\"https://0utrider.github.io/outpost/\">Outrider's Outpost</a>.</p>",
@@ -40,6 +40,14 @@
         "id": "sf2e",
         "type": "system",
         "compatibility": {}
+      }
+    ],
+    "recommends": [
+      {
+        "id": "outrider-outpost",
+        "type": "module",
+        "manifest": "https://github.com/0utrider/outpost/releases/latest/download/module.json",
+        "reason": "The settings panel: Armed & Dangerous settings are changed there"
       }
     ]
   },

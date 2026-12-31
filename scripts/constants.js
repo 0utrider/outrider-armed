@@ -11,6 +11,9 @@ export const PACKAGE_ID = new URL(import.meta.url).pathname.match(/\/modules\/([
 /** True when this is a dev build and the prod module is also active in the world; the dev build then stays idle. */
 export const prodActive = () => PACKAGE_ID !== DATA_ID && !!game.modules.get(DATA_ID)?.active;
 
+/** The module's subfolder of "Outrider's Mods" in the Macros sidebar. A fixed 16-character id. */
+export const MACRO_FOLDER = { id: "oadModsMacroFldr", name: "Armed & Dangerous" };
+
 /** Name of the tag an unarmed strike adds. */
 export const AUTO_TAG_NAME = "Martial Artist (tag)";
 
