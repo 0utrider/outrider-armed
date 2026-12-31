@@ -3,15 +3,17 @@
 <div align="center">
 
 [![Part of Outrider's Outpost](https://img.shields.io/badge/Part%20of-Outrider%27s%20Outpost-7000d6?style=for-the-badge)](https://0utrider.github.io/outpost/)
+[![Available on Foundry Package Browser](https://img.shields.io/badge/Foundry-Package%20Page-7000d6?style=for-the-badge)](https://foundryvtt.com/packages/outrider-armed)
+
+<img src="media/tokens.webp" alt="Tokens on a map with colored icons for readied, stowed and natural weapons and held items" width="720">
 
 </div>
 
-Token icons that show at a glance whether a creature is armed, what is in its hands, and whether it
-has natural attacks.
+Token icons that show who has a weapon out, who is only carrying one, and who has claws or jaws. The module
+reads each actor's equipment and attacks, and the icons change when a weapon is drawn, sheathed or dropped.
 
-Foundry VTT v13 or later (verified on v14). Pathfinder Second Edition and Starfinder Second Edition.
-
-<p align="center"><img src="docs/screenshots/tokens.webp" alt="Tokens on a map with colored icons for readied, stowed and natural weapons and held items" width="720"></p>
+**Needs Foundry VTT v14**, with Pathfinder Second Edition or Starfinder Second Edition. On v13, stay on
+[1.0.1](https://github.com/0utrider/outrider-armed/releases/tag/v1.0.1).
 
 ## Install
 
@@ -20,6 +22,8 @@ Paste this manifest URL into **Add-on Modules > Install Module**:
 ```
 https://github.com/0utrider/outrider-armed/releases/latest/download/module.json
 ```
+
+To change its settings, also install [Outrider's Outpost](https://github.com/0utrider/outpost). See [Settings](#settings).
 
 ## What the icons mean
 
@@ -31,77 +35,43 @@ https://github.com/0utrider/outrider-armed/releases/latest/download/module.json
 | Pink | Held item | Something in hand that is not a weapon or shield |
 | Green | Unarmed | No weapon and no natural attack |
 
-Each shape says what kind of weapon it is: melee, ranged, polearm or staff, or brawler. Starfinder
-uses a combat knife and a rifle for melee and ranged.
+The shape says what kind of weapon it is: melee, ranged, polearm or staff, or brawler. Two weapons of the same
+kind show as crossed swords. A greatsword, polearm or staff held in one hand is Armed, and Readied in two.
 
-- **Two hands.** A second weapon of the same kind shows as crossed swords. A different kind shows its
-  own icon.
-- **Grip.** Polearms, staves and two-handed melee weapons are Armed in one hand and Readied in two.
-  Ranged weapons are Readied while held.
-- **Natural attacks** have their own icon and show beside any weapons.
-- **Shields** show nothing until a shield boss, bash or spikes are used to attack.
+## A clear board in combat
 
-Icons are worked out from the actor's equipment and attacks, and follow changes as they happen. They
-are effects on the actor, so they also appear in the effects panel.
+While exploring, the icons are on the tokens. In combat they move to the effects panel, and anyone can point at a
+token to see its icons. The GM can choose where each state shows, separately for exploration and combat.
 
-## On the board
+## Attacks give a weapon away
 
-Out of combat, icons show on tokens. Green Unarmed icons do not. In combat the icons leave the tokens
-to keep the board clear: they stay in the effects panel, and show on a token while the pointer is over
-it, for players too.
-
-Each state can be set to **Token**, **Panel** or **None**, separately for exploration and combat.
-
-## Reveal on attack
-
-An attack with a weapon that was sheathed, stowed or hidden turns its icon red. An unarmed strike by
-a humanoid adds the Martial Artist tag and shows the brawler icon. Monks and other unarmed fighters
-look unarmed until then. A revealed weapon stays Readied until the GM sets the actor back to Auto.
+When a creature attacks with a weapon that was sheathed, stowed or hidden, its icon turns red. Monks and other
+unarmed fighters look unarmed until their first strike, then show the brawler icon.
 
 ## Quick select
 
-The GM has a button on the token menu that sets the primary hand, offhand and natural weapons, hides
-weapons, or returns to Auto. It shows why each icon is there, and works on several selected tokens at
-once.
+<p align="center"><img src="media/quick-select.webp" alt="The quick select window open beside a token" width="520"></p>
 
-<p align="center"><img src="docs/screenshots/quick-select.webp" alt="The quick select window open beside a token" width="520"></p>
+A button on the token menu lets the GM set what a creature appears to hold, hide its weapons, or go back to
+automatic. It explains why each icon is there, and works on several selected tokens at once.
 
-Macros for Quick select and Auto are added to the **Outrider's Mods** folder in the Macros tab, and are
-also in the **Armed & Dangerous - Macros** pack.
-
-## Tags
-
-Drag these from the Effects pack onto an actor:
-
-- **Martial Artist:** shows the brawler icon.
-- **Always Ready:** every weapon it carries counts as Readied.
-- **Hidden Weapon:** no weapon icon until it attacks.
+There are macros for Quick select and Auto in **Outrider's Mods / Armed & Dangerous** in the Macros sidebar.
+The **Armed & Dangerous - Effects** pack has tags to drag onto an actor: **Martial Artist** shows the brawler
+icon, **Always Ready** counts every carried weapon as Readied, and **Hidden Weapon** shows no weapon until it attacks.
 
 ## Settings
 
-<p align="center"><img src="docs/screenshots/settings.webp" alt="The Armed &amp; Dangerous settings window" width="640"></p>
+The settings are in the panel of [Outrider's Outpost](https://github.com/0utrider/outpost), a free module with one
+settings window for every Outrider module. Turn both on, then choose
+**Configure Settings > Outrider's Armed & Dangerous > Open Settings Panel**.
 
-| Setting | Default |
-|---|---|
-| Show icons (each player's own screen) | On |
-| Fists count as natural weapons | Off |
-| Hide concealable weapons | Off |
-| Show hidden icons on hover | On |
-| Players can override (their own tokens) | Off |
+Without Outpost the icons keep working with the settings the world has, but the settings cannot be changed. The GM
+gets a reminder with the link when the world loads. A later update will require Outpost.
 
-### Icons
-
-The GM's **Icons** tab changes how the icons look for everyone in the world:
-
-- **Colors** for the five discs.
-- **Art** for each type: the default, a pasted SVG on the colored disc (for example from
-  [Icones](https://icones.js.org/); check the license of the set you use), or your own image, shown
-  without a disc. An image serves Readied and Armed alike.
-- **Tint, hue and brightness** for custom images, set separately for each color. The sliders appear
-  under a color once a custom image is shown in it.
-
-A web image only works if its host allows other sites to use it; the window warns you when it does
-not. Recolored and adjusted icons are saved in the world's `outrider-armed-icons` folder.
+- Each player can turn the icons off on their own screen.
+- The GM can let players use Quick select on their own tokens.
+- The GM can change the disc colors and replace the art of any icon with a pasted SVG or an image. An image from
+  the web works only if its host lets other sites use it, and the panel says so when it does not.
 
 ## Credits
 
