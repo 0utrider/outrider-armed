@@ -45,6 +45,8 @@ token to see its icons. The GM can choose where each state shows, separately for
 
 ## Attacks give a weapon away
 
+<p align="center"><img src="media/reveal.gif" alt="An orc with a sheathed axe attacks a shadow wolf, and its icon turns from yellow to red" width="554"></p>
+
 When a creature attacks with a weapon that was sheathed, stowed or hidden, its icon turns red. Monks and other
 unarmed fighters look unarmed until their first strike, then show the brawler icon.
 
@@ -67,6 +69,8 @@ settings window for every Outrider module. Turn both on, then choose
 
 Without Outpost the icons keep working with the settings the world has, but the settings cannot be changed. The GM
 gets a reminder with the link when the world loads. A later update will require Outpost.
+
+<p align="center"><img src="media/settings.webp" alt="The Outpost Panel at the Armed &amp; Dangerous Icons page, with the readied color changed to purple and a custom sword icon for melee weapons" width="640"></p>
 
 - Each player can turn the icons off on their own screen.
 - The GM can let players use Quick select on their own tokens.
